@@ -34,6 +34,10 @@ if [ "$STAGE" = stage1 ] || [ "$STAGE" = all ]; then
   # --- signal-level duplicate audit and exclusions (writes *_full.json and the filtered main files)
   $PY code/duplicate_audit.py
   $PY code/apply_exclusions.py
+  # --- analyses added in revision (v1.1.0): per-patient runs, then leave-one-patient-out and lateralisation sensitivity (need the .npz files written by the per-patient runs)
+  PY=$PY bash code/run_r1_queue.sh
+  $PY code/r1_aggregate.py loso
+  $PY code/r1_aggregate.py power
 fi
 
 if [ "$STAGE" = stage2 ] || [ "$STAGE" = all ]; then
@@ -44,4 +48,9 @@ if [ "$STAGE" = stage2 ] || [ "$STAGE" = all ]; then
   $PY code/numbers_paper2.py          # single-source number table
   $PY code/make_figures_paper2.py; $PY code/make_fig1_protocol.py; $PY code/make_fig6_four_datasets.py; $PY code/make_fig7_specificity.py
   $PY code/make_supplement_paper2.py  # docs/paper2_supplement.md (PDF: bash code/build_supplement_pdf.sh <outdir>, needs pandoc + xelatex)
+  # --- analyses added in revision (v1.1.0)
+  $PY code/r1_aggregate.py regress    # new loader reproduces the per-patient rule and Riemannian AUCs of the main analysis
+  $PY code/r1_aggregate.py summary > /dev/null   # results/paper2_r1/summary.json, docs/r1_stats.md
+  $PY code/make_supplement_r1.py      # docs/paper2_supplement_S10.md and docs/paper2_supplement_R1.md (S1–S10)
+  $PY code/make_fig_r1_folds.py       # Fig. 8
 fi

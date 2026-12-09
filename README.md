@@ -27,7 +27,7 @@ bash reproduce.sh stage2
 git status                               # should show no changes
 ```
 
-Stage 2 recomputes all statistical families (patient-level Wilcoxon signed-rank tests with Holm correction, patient-bootstrap intervals, Hodges–Lehmann estimates), the number table, the seven figures and the supplementary Markdown from the result files. Before release this was run in a clean copy and reproduced every committed table byte-for-byte and every figure pixel-for-pixel.
+Stage 2 recomputes all statistical families (patient-level Wilcoxon signed-rank tests with Holm correction, patient-bootstrap intervals, Hodges–Lehmann estimates), the number table, the figures and the supplementary Markdown from the result files, including the v1.1.0 additions. Before release this was run in a clean copy and reproduced every committed table byte-for-byte and every figure pixel-for-pixel.
 
 ## Full pipeline
 
@@ -35,6 +35,20 @@ Stage 2 recomputes all statistical families (patient-level Wilcoxon signed-rank 
 2. `bash reproduce.sh all` (stage 1 takes several hours on 8 cores). Stage-1 commands are taken from the scripts' documented options and the settings recorded in the result files; the main acute analyses use the cue reference (`REST_MODE=cue`), the main paretic-hand analysis the late rest windows (`SF_REST=late`), and the main lower-limb analysis the raw release (`LL_SRC=raw`).
 
 Main scripts: `stroke_mi_vs_rest.py` (acute), `stroke_chronic_mi_vs_rest.py` (chronic), `tianjin_analysis.py` (lower-limb and paretic-hand), `paper2_followups.py`, `rule_montage_variants.py`, `paper2_strengthen.py` (Riemannian baseline, band/occipital, lateralisation, EOG regression, filter transient, held-out window sensitivity), `baseline_stroke.py` (re-implementation of the original left/right baselines), `duplicate_audit.py` and `apply_exclusions.py`.
+
+## Analyses added in revision (v1.1.0)
+
+Version 1.1.0 adds the analyses of Section 3.7 and Supplementary S10 of the revised manuscript; nothing of v1.0.0 is changed, and the new loader reproduces the per-patient rule and Riemannian AUCs of the main analysis exactly (`code/r1_aggregate.py regress`).
+
+| Path | Content |
+|---|---|
+| `code/r1_analyses.py` | Per-patient analyses: equal tuning budget (nested), MI windows excluding the first 2 s, alternative reference window, window-position contrast, label permutation, operating points at training-fold thresholds, artefact controls (55–95 Hz proxy, amplitude trimming, EOG regression in the Tianjin data), profile of the central-beta increment, filter transient × reference-window position |
+| `code/r1_aggregate.py` | `regress`, `summary` (patient-level means, bootstrap intervals, signed-rank tests), `loso` (leave-one-patient-out, with and without recentring), `power` (sensitivity of the lateralisation test) |
+| `code/make_supplement_r1.py`, `code/make_fig_r1_folds.py` | Supplementary S10 (Markdown) and Fig. 8 |
+| `results/paper2_r1/` | Per-patient JSON files, `summary.json`, `loso_*.json`, `loso_paired.json`, `power.json` |
+| `docs/paper2_supplement_S10.md`, `docs/r1_stats.md` | Generated tables (the second has Chinese row labels) |
+
+The per-patient `.npz` files (window covariances, about 140 MB) needed by `loso` and `power` are not stored; `bash code/run_r1_queue.sh` regenerates them from the datasets. The key `evoked_removed` in the per-patient JSON files is **not used**: subtracting class-position mean waveforms creates separability by itself (random pseudo-classes: AUC 0.43 → 0.55), so that analysis was discarded.
 
 ## Data integrity note
 
