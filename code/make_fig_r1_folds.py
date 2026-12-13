@@ -36,9 +36,9 @@ def main():
     box(ax, 7.75, 0.7, 3.6, 2.1, '#fbe9dc', ec=C_TEST, lw=1.6); ax.text(9.55, 2.55, 'test fold', ha='center', va='center', color=C_TEST); ax.text(9.55, 1.45, 'scored with the\nfrozen quantities;\nlabels used only\nfor the metric', ha='center', va='center', fontsize=8)
     ax.add_patch(FancyArrowPatch((7.17, 1.65), (7.72, 1.65), arrowstyle='-|>', mutation_scale=12, lw=1.0, color='k'))
     box(ax, 11.85, 0.7, 7.5, 2.1, 'white'); ax.text(15.5, 2.55, 'label-free, same for all windows', ha='center', va='center')
-    ax.text(15.5, 1.45, 'notch and band-pass filters\n(fixed coefficients),\nwindow cutting, log-power,\nper-window OAS covariance\n(no pooling across windows)', ha='center', va='center', fontsize=8)
-    ax.text(9.5, 0.3, 'out-of-fold scores of the five test folds are pooled per patient (pooled AUC) or averaged (fold-wise AUC, S1.4)', ha='center', va='center')
-    ax.set_xlim(-0.5, 19.5); ax.set_ylim(0.05, 2.9); ax.axis('off'); ax.set_title('B  What is estimated where: nothing fitted with labels sees the test fold', loc='left', fontsize=9, fontweight='bold')
+    ax.text(15.5, 1.45, 'fixed-coefficient filtering\n(on trials or continuous runs),\nwindow extraction,\nper-window log-power\nand OAS covariance', ha='center', va='center', fontsize=8)
+    ax.text(9.5, 0.3, 'pooled AUC: concatenated out-of-fold scores; fold-wise AUC: mean of the five test-fold AUCs (S1.4)', ha='center', va='center')
+    ax.set_xlim(-0.5, 19.5); ax.set_ylim(0.05, 2.9); ax.axis('off'); ax.set_title('B  Within-patient cross-validation: nothing fitted with labels sees the test fold', loc='left', fontsize=9, fontweight='bold')
     # ---- C 时间前缀
     ax = axes[2]
     box(ax, 0.0, 0.85, 4.6, 1.2, '#f4f4f4'); ax.text(2.3, 1.45, 'first session or\nfirst assessment:\n$m_c$ and threshold fixed', ha='center', va='center', fontsize=8)

@@ -38,6 +38,11 @@ if [ "$STAGE" = stage1 ] || [ "$STAGE" = all ]; then
   PY=$PY bash code/run_r1_queue.sh
   $PY code/r1_aggregate.py loso
   $PY code/r1_aggregate.py power
+  # --- added in v1.1.1: recorded event timing (paretic-hand), fold-wise AUC under label permutation, artefact controls for the distal and occipital-alpha rules
+  $PY code/r1_aggregate.py timing
+  $PY code/r1_aggregate.py permfold
+  mkdir -p logs
+  for ds in acute ll sf; do for s in $($PY code/r1_analyses.py list $ds); do echo "$ds $s"; done; done | PY=$PY xargs -P 3 -L 1 sh -c '$PY code/r1_artefact_rules.py unit $0 $1 > logs/artrules_$0_$1.log 2>&1'
 fi
 
 if [ "$STAGE" = stage2 ] || [ "$STAGE" = all ]; then
@@ -51,6 +56,7 @@ if [ "$STAGE" = stage2 ] || [ "$STAGE" = all ]; then
   # --- analyses added in revision (v1.1.0)
   $PY code/r1_aggregate.py regress    # new loader reproduces the per-patient rule and Riemannian AUCs of the main analysis
   $PY code/r1_aggregate.py summary > /dev/null   # results/paper2_r1/summary.json, docs/r1_stats.md
-  $PY code/make_supplement_r1.py      # docs/paper2_supplement_S10.md and docs/paper2_supplement_R1.md (S1–S10)
+  $PY code/r1_artefact_rules.py summary          # results/paper2_r1/artrules_summary.json (v1.1.1), with per-patient checks against the existing results
+  $PY code/make_supplement_r1.py      # docs/paper2_supplement_S10.md and docs/paper2_supplement_R1.md (S1–S10, with the in-place corrections of v1.1.1)
   $PY code/make_fig_r1_folds.py       # Fig. 8
 fi

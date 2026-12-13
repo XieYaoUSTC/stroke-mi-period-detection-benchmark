@@ -1,0 +1,14 @@
+{
+ "n": 22,
+ "candidates": {
+  "early+late": 0.7984109171532726,
+  "late": 0.7733130126855972
+ },
+ "pick_rate": {
+  "early+late": 1.0,
+  "late": 0.0
+ },
+ "selected_on_A_eval_on_B_mean": 0.7986339515526591,
+ "main_eval_on_B_mean": 0.7740646245434114,
+ "diff": 0.024569327009247743
+}

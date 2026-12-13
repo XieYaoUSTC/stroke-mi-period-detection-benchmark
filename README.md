@@ -13,7 +13,7 @@ The study compares a fixed C3/C4 power rule, two-feature LDA, CSP+LDA and an unt
 | `code/` | All analysis, statistics, figure and supplement scripts (Python; comments partly in Chinese) |
 | `results/` | Per-patient result files (JSON) for every analysis, the statistical families, the duplicate audit, and the final figures (`results/figs_paper2/`) |
 | `results/tianjin/*_full.json` | Tianjin results **before** excluding duplicated records; the files without `_full` are the main (filtered) analysis |
-| `docs/` | Generated tables: single-source number table (`numbers_paper2.md/json`), statistical families (`tables_paper2.md`, `tianjin_stats.md`, `strengthen_stats.md`), duplicate audit and its sensitivity, and the supplementary material in Markdown (`paper2_supplement.md`) |
+| `docs/` | Generated tables: single-source number table (`numbers_paper2.md/json`), statistical families (`tables_paper2.md`, `tianjin_stats.md`, `strengthen_stats.md`), duplicate audit and its sensitivity, and the supplementary material in Markdown (`paper2_supplement.md`: S1–S9 as submitted; `paper2_supplement_R1.md`: S1–S10 of the revised manuscript) |
 | `data/README.md` | Where to download the four datasets (not redistributed) and the expected folder layout |
 | `reproduce.sh` | The pipeline: `stage1` (needs the datasets) and `stage2` (from the JSON files in `results/`) |
 
@@ -27,7 +27,7 @@ bash reproduce.sh stage2
 git status                               # should show no changes
 ```
 
-Stage 2 recomputes all statistical families (patient-level Wilcoxon signed-rank tests with Holm correction, patient-bootstrap intervals, Hodges–Lehmann estimates), the number table, the figures and the supplementary Markdown from the result files, including the v1.1.0 additions. Before release this was run in a clean copy and reproduced every committed table byte-for-byte and every figure pixel-for-pixel.
+Stage 2 recomputes all statistical families (patient-level Wilcoxon signed-rank tests with Holm correction, patient-bootstrap intervals, Hodges–Lehmann estimates), the number table, the figures and the supplementary Markdown from the result files, including the v1.1.0 and v1.1.1 additions. Before release this was run in a clean copy and reproduced every committed table byte-for-byte and every figure pixel-for-pixel.
 
 ## Full pipeline
 
@@ -49,6 +49,31 @@ Version 1.1.0 adds the analyses of Section 3.7 and Supplementary S10 of the revi
 | `docs/paper2_supplement_S10.md`, `docs/r1_stats.md` | Generated tables (the second has Chinese row labels) |
 
 The per-patient `.npz` files (window covariances, about 140 MB) needed by `loso` and `power` are not stored; `bash code/run_r1_queue.sh` regenerates them from the datasets. The key `evoked_removed` in the per-patient JSON files is **not used**: subtracting class-position mean waveforms creates separability by itself (random pseudo-classes: AUC 0.43 → 0.55), so that analysis was discarded.
+
+## Changes in v1.1.1
+
+Version 1.1.1 accompanies the revised manuscript. The per-patient result files of v1.0.0 and v1.1.0 are unchanged.
+
+**Added**
+
+| Path | Content |
+|---|---|
+| `code/r1_artefact_rules.py`, `results/paper2_r1/artrules/`, `results/paper2_r1/artrules_summary.json` | Amplitude trimming and EOG regression applied to the two rules of the specificity audit themselves, the distal rule and the occipital-alpha rule (Supplementary S10.8); the script checks its per-patient values against the existing result files |
+| `code/r1_aggregate.py timing`, `results/paper2_r1/sf_event_timing.json` | Recorded interval between the rest marker and the MI marker in the paretic-hand data (S10.5) |
+| `code/r1_aggregate.py permfold`, `results/paper2_r1/permfold_*.json` | Pooled and fold-wise AUC under label permutation (S10.7; needs the `.npz` files) |
+| `results/paper2_r1/splithalf_sf_dedup.json` | Held-out sensitivity of the paretic-hand reference windows on the 22 patients of the main analysis (S10.12) |
+
+**Changed in the statistics of the added analyses** (`code/r1_aggregate.py`; `summary.json`, `loso_paired.json` and `power.json` regenerated). Paired differences are rounded to 12 decimals before zero differences are discarded, and signed-rank tests with at most 25 non-zero differences use an exact distribution that remains exact with tied ranks. The lateralisation sensitivity analysis also reports the rejection proportion at the Bonferroni threshold of the test family. The withdrawn `evoked_removed` variant is no longer computed.
+
+**Corrections.** `docs/paper2_supplement.md` is kept as generated for the submitted manuscript. `code/make_supplement_r1.py` applies the following corrections in place when it builds `docs/paper2_supplement_R1.md`:
+
+- S9.6: two-feature LDA for left-versus-right imagery in the acute data (AUC 0.450) does not survive correction (unadjusted p = 0.007, Holm p = 0.068 in family G1); the text had "significantly below 0.5 (Holm p = 0.047)". The table of family G1 in S8 was correct. The confidence interval of the central-beta-minus-occipital-alpha rule difference is −0.029 to +0.043.
+- S9.7: the range of the fixed rule and the proportion above 0.7 are given for the 22 patients of the main paretic-hand analysis (0.601–0.773; 15/22) instead of all 24 released records.
+- S8 and S9.5: the paretic-hand rows of the split-half tables are labelled as computed on all 24 released records; the result for the 22 patients is in S10.12.
+- S4, last paragraph: evaluation sets of the table stated; placeholder removed.
+- S7, families F56–F58 and F61–F63: the equal-channel-number Riemannian comparison in the two Tianjin datasets used **eight** channels per subset, not nine (CPz is the recording reference and is not among the 59 channels; `tianjin_analysis.py` therefore compares eight central with the first eight distal channels). The row labels are corrected; the values are unchanged.
+
+**CSP covariance regularisation.** The term 10⁻⁶·tr(C)/n·I is used in `stroke_chronic_mi_vs_rest.py`, in `tianjin_analysis.py` and in all analyses of `r1_analyses.py`; `stroke_mi_vs_rest.py` (acute data, main text and S1–S9) does not use it. With the term, three acute per-patient CSP+LDA AUCs change by at most 0.000625 and the acute mean by less than 0.00001 (S10.2).
 
 ## Data integrity note
 

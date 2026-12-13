@@ -323,7 +323,7 @@ def analyse_unit(U, ds, seed):
     r['tuned'], thr_def = tuned(D, cov, fl, {'8-30': f, 'mu': mu[:, c34], 'beta': be[:, c34]})           # A1
     for k in thr_def: r['main']['thr_' + k] = thr_metrics(y, sc[k], thr_def[k], fl, grp, D['tw'])          # A5:训练法阈值=训练折内层样本外约登
     r['false_triggers_per_min_rough'] = {k[4:]: (1 - v['spec']) * 40.0 for k, v in r['main'].items() if k.startswith('thr_')}
-    r['evoked_removed'] = evoked_removed(D, fl)                                                          # A3
+    # The "subtract the class-position mean waveform" variant of A3 was withdrawn (subtracting means by window position is subtracting by class and itself creates separability); it is no longer computed (v1.1.1), and the key evoked_removed in the stored per-patient JSON files is not used by any summary
     r['perm'] = permutation(D, cov, fl, f, seed)                                                         # A6a
     for spec in ('late', 'predef', 'pseudo'): r[spec] = det4(U.win((8, 30), spec))[0]                   # A3 / A4 / A6b
     # A7 伪迹对照

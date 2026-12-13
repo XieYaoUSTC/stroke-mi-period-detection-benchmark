@@ -177,7 +177,7 @@ Agreement of CSP above-0.7 status between cue and break references: {'both': 14,
 | sub-13 | 16 | 0.568 | 0.583 | 0.580 | 0.577 | 0.564 | 0.544 | 0.530 | 0.590 | 0.570 | 0.573 | 0.636 | 0.652 |
 | sub-14 | 17 | 0.520 | 0.577 | 0.589 | 0.544 | 0.599 | 0.502 | 0.524 | 0.422 | 0.755 | 0.512 | 0.615 | 0.517 |
 
-Prefix results are evaluated on trials k+1…end of each session; 'fixed' and 'offline' in the main text Table 4 are on all trials, and same-evaluation-set values are given in `prospective.json` (`pro{k}_*_fixed_on_test`, `pro{k}_*_offline_on_test`). Per-session score distributions and threshold positions: figure to be added (data in `prospective.json` → `sessions`).
+Prefix results are evaluated on trials k+1…end of each session. In this table 'fixed' and 'offline' use all trials; main-text Table 3 gives the fixed and offline values on the prefix-10 evaluation set, and same-evaluation-set values for every k are in `prospective.json` (`pro{k}_*_fixed_on_test`, `pro{k}_*_offline_on_test`). Per-session performance measures are in `prospective.json` → `per_subject` → patient → `sessions`.
 
 
 ## S5 Montage variants, input-matched controls, paretic-hand analysis, distal reference and incremental information (acute, per patient)
@@ -1346,8 +1346,8 @@ paretic-hand/sixth-finger dataset AH pre:rule C3/C4 >0.7 15/22 Wilson 47%–84%
 | full-montage CSP: fold-wise mean − pooled | 22 | 0.834 | 0.831 | +0.002 | [-0.002, +0.006] | +0.003 [-0.001, +0.007] | 12/10 | 0.222 | 0.666 |
 | Riemannian TS+LR: fold-wise mean − pooled | 22 | 0.903 | 0.902 | +0.001 | [-0.000, +0.004] | +0.001 [-0.001, +0.003] | 12/10 | 0.222 | 0.666 |
 | fold-wise means: Riemannian − rule | 22 | 0.903 | 0.778 | +0.125 | [+0.096, +0.157] | +0.115 [+0.085, +0.158] | 22/0 | 4.77e-07 | 3.34e-06 |
-| same Riemannian pipeline: central 9 ch − distal 9 ch | 22 | 0.822 | 0.819 | +0.003 | [-0.024, +0.029] | +0.006 [-0.022, +0.030] | 12/10 | 0.679 | 0.679 |
-| Riemannian: all channels − central 9 ch | 22 | 0.902 | 0.822 | +0.080 | [+0.061, +0.099] | +0.076 [+0.057, +0.100] | 22/0 | 4.77e-07 | 3.34e-06 |
+| same Riemannian pipeline: central 8 ch − distal 8 ch | 22 | 0.822 | 0.819 | +0.003 | [-0.024, +0.029] | +0.006 [-0.022, +0.030] | 12/10 | 0.679 | 0.679 |
+| Riemannian: all channels − central 8 ch | 22 | 0.902 | 0.822 | +0.080 | [+0.061, +0.099] | +0.076 [+0.057, +0.100] | 22/0 | 4.77e-07 | 3.34e-06 |
 
 ## F57 paretic-hand/sixth-finger dataset, AH-MI vs rest, post, fold-wise AUC / Riemannian channel subsets (n=24)
 
@@ -1358,8 +1358,8 @@ paretic-hand/sixth-finger dataset AH pre:rule C3/C4 >0.7 15/22 Wilson 47%–84%
 | full-montage CSP: fold-wise mean − pooled | 24 | 0.789 | 0.788 | +0.002 | [-0.004, +0.007] | +0.001 [-0.004, +0.007] | 13/11 | 0.643 | 1 |
 | Riemannian TS+LR: fold-wise mean − pooled | 24 | 0.873 | 0.868 | +0.006 | [+0.003, +0.009] | +0.005 [+0.002, +0.009] | 17/7 | 0.00314 | 0.0126 |
 | fold-wise means: Riemannian − rule | 24 | 0.873 | 0.740 | +0.134 | [+0.090, +0.176] | +0.133 [+0.093, +0.171] | 23/1 | 2.47e-05 | 0.000173 |
-| same Riemannian pipeline: central 9 ch − distal 9 ch | 24 | 0.788 | 0.802 | -0.015 | [-0.040, +0.010] | -0.014 [-0.041, +0.011] | 11/13 | 0.331 | 0.992 |
-| Riemannian: all channels − central 9 ch | 24 | 0.868 | 0.788 | +0.080 | [+0.055, +0.105] | +0.077 [+0.058, +0.106] | 23/1 | 2.47e-05 | 0.000173 |
+| same Riemannian pipeline: central 8 ch − distal 8 ch | 24 | 0.788 | 0.802 | -0.015 | [-0.040, +0.010] | -0.014 [-0.041, +0.011] | 11/13 | 0.331 | 0.992 |
+| Riemannian: all channels − central 8 ch | 24 | 0.868 | 0.788 | +0.080 | [+0.055, +0.105] | +0.077 [+0.058, +0.106] | 23/1 | 2.47e-05 | 0.000173 |
 
 ## F58 paretic-hand/sixth-finger dataset, AH-MI vs rest, follow, fold-wise AUC / Riemannian channel subsets (n=18)
 
@@ -1370,8 +1370,8 @@ paretic-hand/sixth-finger dataset AH pre:rule C3/C4 >0.7 15/22 Wilson 47%–84%
 | full-montage CSP: fold-wise mean − pooled | 18 | 0.774 | 0.765 | +0.009 | [+0.004, +0.014] | +0.009 [+0.003, +0.014] | 15/3 | 0.00193 | 0.00579 |
 | Riemannian TS+LR: fold-wise mean − pooled | 18 | 0.854 | 0.849 | +0.005 | [+0.003, +0.007] | +0.005 [+0.002, +0.007] | 16/2 | 0.00042 | 0.0021 |
 | fold-wise means: Riemannian − rule | 18 | 0.854 | 0.721 | +0.133 | [+0.099, +0.169] | +0.131 [+0.089, +0.167] | 18/0 | 7.63e-06 | 5.34e-05 |
-| same Riemannian pipeline: central 9 ch − distal 9 ch | 18 | 0.783 | 0.781 | +0.002 | [-0.025, +0.028] | +0.001 [-0.029, +0.030] | 9/9 | 0.932 | 0.932 |
-| Riemannian: all channels − central 9 ch | 18 | 0.849 | 0.783 | +0.066 | [+0.045, +0.088] | +0.062 [+0.040, +0.092] | 17/1 | 2.29e-05 | 0.000137 |
+| same Riemannian pipeline: central 8 ch − distal 8 ch | 18 | 0.783 | 0.781 | +0.002 | [-0.025, +0.028] | +0.001 [-0.029, +0.030] | 9/9 | 0.932 | 0.932 |
+| Riemannian: all channels − central 8 ch | 18 | 0.849 | 0.783 | +0.066 | [+0.045, +0.088] | +0.062 [+0.040, +0.092] | 17/1 | 2.29e-05 | 0.000137 |
 
 ## F59 paretic-hand/sixth-finger dataset, AH, pre→post deployment, common suffix (n=22)
 
@@ -1408,8 +1408,8 @@ paretic-hand/sixth-finger dataset AH pre:rule C3/C4 >0.7 15/22 Wilson 47%–84%
 | full-montage CSP: fold-wise mean − pooled | 25 | 0.750 | 0.743 | +0.007 | [-0.000, +0.015] | +0.004 [-0.001, +0.015] | 15/10 | 0.173 | 0.519 |
 | Riemannian TS+LR: fold-wise mean − pooled | 25 | 0.862 | 0.857 | +0.005 | [+0.002, +0.009] | +0.004 [+0.001, +0.008] | 18/7 | 0.016 | 0.0639 |
 | fold-wise means: Riemannian − rule | 25 | 0.862 | 0.676 | +0.186 | [+0.141, +0.234] | +0.178 [+0.120, +0.229] | 25/0 | 5.96e-08 | 4.17e-07 |
-| same Riemannian pipeline: central 9 ch − distal 9 ch | 25 | 0.764 | 0.769 | -0.005 | [-0.051, +0.041] | -0.006 [-0.045, +0.041] | 12/13 | 0.771 | 1 |
-| Riemannian: all channels − central 9 ch | 25 | 0.857 | 0.764 | +0.093 | [+0.066, +0.123] | +0.081 [+0.059, +0.116] | 24/1 | 1.79e-07 | 1.07e-06 |
+| same Riemannian pipeline: central 8 ch − distal 8 ch | 25 | 0.764 | 0.769 | -0.005 | [-0.051, +0.041] | -0.006 [-0.045, +0.041] | 12/13 | 0.771 | 1 |
+| Riemannian: all channels − central 8 ch | 25 | 0.857 | 0.764 | +0.093 | [+0.066, +0.123] | +0.081 [+0.059, +0.116] | 24/1 | 1.79e-07 | 1.07e-06 |
 
 ## F62 lower-limb dataset, task_vs_idle, post, fold-wise AUC / Riemannian channel subsets (n=23)
 
@@ -1420,8 +1420,8 @@ paretic-hand/sixth-finger dataset AH pre:rule C3/C4 >0.7 15/22 Wilson 47%–84%
 | full-montage CSP: fold-wise mean − pooled | 23 | 0.720 | 0.708 | +0.011 | [+0.003, +0.021] | +0.009 [+0.000, +0.020] | 15/8 | 0.0484 | 0.145 |
 | Riemannian TS+LR: fold-wise mean − pooled | 23 | 0.852 | 0.839 | +0.013 | [+0.008, +0.018] | +0.012 [+0.007, +0.018] | 20/3 | 4.94e-05 | 0.000197 |
 | fold-wise means: Riemannian − rule | 23 | 0.852 | 0.674 | +0.178 | [+0.137, +0.222] | +0.171 [+0.124, +0.221] | 23/0 | 2.38e-07 | 1.67e-06 |
-| same Riemannian pipeline: central 9 ch − distal 9 ch | 23 | 0.742 | 0.733 | +0.009 | [-0.022, +0.040] | +0.012 [-0.022, +0.034] | 14/9 | 0.54 | 0.964 |
-| Riemannian: all channels − central 9 ch | 23 | 0.839 | 0.742 | +0.097 | [+0.068, +0.127] | +0.094 [+0.059, +0.128] | 23/0 | 2.38e-07 | 1.67e-06 |
+| same Riemannian pipeline: central 8 ch − distal 8 ch | 23 | 0.742 | 0.733 | +0.009 | [-0.022, +0.040] | +0.012 [-0.022, +0.034] | 14/9 | 0.54 | 0.964 |
+| Riemannian: all channels − central 8 ch | 23 | 0.839 | 0.742 | +0.097 | [+0.068, +0.127] | +0.094 [+0.059, +0.128] | 23/0 | 2.38e-07 | 1.67e-06 |
 
 ## F63 lower-limb dataset, task_vs_idle, follow, fold-wise AUC / Riemannian channel subsets (n=23)
 
@@ -1432,8 +1432,8 @@ paretic-hand/sixth-finger dataset AH pre:rule C3/C4 >0.7 15/22 Wilson 47%–84%
 | full-montage CSP: fold-wise mean − pooled | 23 | 0.680 | 0.672 | +0.009 | [-0.001, +0.017] | +0.009 [+0.001, +0.017] | 16/7 | 0.0301 | 0.0903 |
 | Riemannian TS+LR: fold-wise mean − pooled | 23 | 0.819 | 0.805 | +0.014 | [+0.003, +0.030] | +0.007 [+0.003, +0.013] | 16/7 | 0.00345 | 0.0138 |
 | fold-wise means: Riemannian − rule | 23 | 0.819 | 0.645 | +0.173 | [+0.123, +0.226] | +0.172 [+0.112, +0.227] | 22/1 | 1.19e-06 | 7.15e-06 |
-| same Riemannian pipeline: central 9 ch − distal 9 ch | 23 | 0.700 | 0.720 | -0.020 | [-0.062, +0.020] | -0.015 [-0.067, +0.027] | 12/11 | 0.501 | 1 |
-| Riemannian: all channels − central 9 ch | 23 | 0.805 | 0.700 | +0.105 | [+0.079, +0.132] | +0.098 [+0.075, +0.131] | 22/1 | 4.77e-07 | 3.34e-06 |
+| same Riemannian pipeline: central 8 ch − distal 8 ch | 23 | 0.700 | 0.720 | -0.020 | [-0.062, +0.020] | -0.015 [-0.067, +0.027] | 12/11 | 0.501 | 1 |
+| Riemannian: all channels − central 8 ch | 23 | 0.805 | 0.700 | +0.105 | [+0.079, +0.132] | +0.098 [+0.075, +0.131] | 22/1 | 4.77e-07 | 3.34e-06 |
 
 ## F64 lower-limb dataset, Cz/FCz, pre→post deployment, common suffix (n=21)
 
@@ -1560,7 +1560,7 @@ paretic-hand/sixth-finger dataset AH pre:rule C3/C4 >0.7 15/22 Wilson 47%–84%
 | Dataset | Candidates (mean AUC) | Main | Half-sample selection rate | Selected on A, eval on B | Main on B | Held-out difference |
 |---|---|---|---|---|---|---|
 | acute | break 0.623, cue 0.649, late 0.630 | cue | break 0.5%, cue 79.5%, late 20.0% | 0.641 | 0.651 | -0.010 |
-| paretic_hand | early+late 0.798, late 0.771 | late | early+late 100.0%, late 0.0% | 0.799 | 0.772 | +0.026 |
+| paretic_hand (all 24 released records; n = 22: S10.12) | early+late 0.798, late 0.771 | late | early+late 100.0%, late 0.0% | 0.799 | 0.772 | +0.026 |
 | chronic | prep0.5 0.601, prep3.0 0.619, prep6.0 0.609 | prep0.5 | prep0.5 5.5%, prep3.0 94.5%, prep6.0 0.0% | 0.616 | 0.600 | +0.016 |
 
 
@@ -1596,7 +1596,7 @@ Acute (S3): patients with main-window CSP AUC > 0.7 (n = 24) versus the rest (n 
 |---|---|---|---|---|---|---|
 | Acute (n = 50) | break 0.623 / **cue 0.649** / late 0.630 | cue | cue 79.5%, late 20.0%, break 0.5% | 0.641 | 0.651 | −0.010 |
 | Chronic (n = 14) | prep 0.5 s 0.601 / **3.0 s 0.619** / 6.0 s 0.609 | 0.5 s | 3.0 s 94.5%, 0.5 s 5.5% | 0.616 | 0.600 | +0.016 |
-| Paretic-hand (n = 24) | **early+late 0.798** / late 0.771 | late | early+late 100% | 0.799 | 0.772 | +0.026 |
+| Paretic-hand (n = 24, all released records; n = 22: S10.12) | **early+late 0.798** / late 0.771 | late | early+late 100% | 0.799 | 0.772 | +0.026 |
 
 200 random halvings. What can be said is only this: among the listed post-hoc candidates, the chronic and paretic-hand main settings are not the full-sample AUC maximisers (they were chosen on timing grounds: avoiding windows immediately after MI offset, early preparation period), whereas the acute main setting is; a candidate selected on one half differed from the main setting on the other half by −0.010 to +0.026 on average. This is not an estimate of selection bias; the candidate set and the main setting were themselves shaped by exploration of the full data, and it does not replace independent validation of a locked protocol.
 
@@ -1605,12 +1605,12 @@ Acute (S3): patients with main-window CSP AUC > 0.7 (n = 24) versus the rest (n 
 
 ## S9.6 Band and occipital controls
 
-Band and occipital controls (F37/F47, G1–G3; main-text Fig. 7B): the C3/C4 beta rule exceeded the mu rule in the three datasets with occipital channels (+0.018 acute, +0.048 lower-limb, +0.048 paretic-hand); the occipital-alpha rule alone was significantly above 0.5 (acute 0.641, lower-limb 0.604, paretic-hand 0.637), differing from the central beta rule by +0.007 (CI −0.029 to +0.045) under the acute cue reference and by +0.082 and +0.129 (surviving correction) in the lower-limb and paretic-hand data. The conditional predictive increment LDA(occipital-alpha mean) → LDA(occipital-alpha mean + C3/C4 beta) was +0.043 (acute cue, not surviving correction), +0.073 (acute break), +0.112 (lower-limb) and +0.149 (paretic-hand; the last three surviving correction)—this increment controls only one summary of occipital alpha and does not identify the origin of the central-beta information. Lateralisation by imagined hand (G1, G3; main-text Fig. 7A): the present C3/C4 power measures detected no contralateral advantage surviving correction (contralateral − ipsilateral: acute −0.004 [−0.018, +0.011], break reference +0.019; chronic +0.008 [+0.002, +0.016], Holm p = 0.11); left-vs-right AUC of the fixed score −(C3 − C4) was 0.513 (acute; deviation from 0.5 CI −0.009 to +0.035) and 0.527 (chronic, Holm p = 0.054), in the same direction as the CSP left/right re-analysis in S2 and the 48.3–53.1% accuracy of the CSP/FBCSP pipelines of Cruz et al. (Cruz et al., 2025) (their EEGNet reached 69.4–71.9%; AUC and accuracy are not the same quantity); LDA on the same features gave 0.450 in the acute data, significantly below 0.5 (Holm p = 0.047)—the fixed score is unaffected, the anomaly is compatible with anticorrelation from fold-wise class-prior shifts in LDA, and scores were not flipped post hoc. EOG-regression control for the Riemannian classifier (G4/G5): under the cue reference, raw 0.790 → with one extra 0.5–40 Hz causal filter stage (including repeated notch and padding) 0.943 (+0.152 [0.122, 0.184], 49/1 patients) → with EOG regression after that stage 0.798 (regression relative to the matched filter-only control −0.145 [−0.175, −0.116], 2/48 patients, Holm p < 0.001; net difference relative to raw +0.008); the rule went 0.649 → 0.671 → 0.655 (regression relative to filter-only −0.016). Under the break reference the three values were 0.789 → 0.788 → 0.779 (regression relative to filter-only −0.009, Holm p = 0.11), rule 0.623 → 0.623 → 0.644. The Riemannian classifier is thus highly sensitive to the preprocessing chain under the cue reference: one extra filter stage raised it by 0.15 and EOG regression under the same filtering lowered it by 0.15, the two cancelling; the sources of the two steps are separated in the targeted-check section: the first is the start-up transient of the 0.5 Hz high-pass (it disappears with 3-s padding or zero-phase filtering), and the second was repeated with 3-s padding (targeted-check section).
+Band and occipital controls (F37/F47, G1–G3; main-text Fig. 7B): the C3/C4 beta rule exceeded the mu rule in the three datasets with occipital channels (+0.018 acute, +0.048 lower-limb, +0.048 paretic-hand); the occipital-alpha rule alone was significantly above 0.5 (acute 0.641, lower-limb 0.604, paretic-hand 0.637), differing from the central beta rule by +0.007 (CI −0.029 to +0.043) under the acute cue reference and by +0.082 and +0.129 (surviving correction) in the lower-limb and paretic-hand data. The conditional predictive increment LDA(occipital-alpha mean) → LDA(occipital-alpha mean + C3/C4 beta) was +0.043 (acute cue, not surviving correction), +0.073 (acute break), +0.112 (lower-limb) and +0.149 (paretic-hand; the last three surviving correction)—this increment controls only one summary of occipital alpha and does not identify the origin of the central-beta information. Lateralisation by imagined hand (G1, G3; main-text Fig. 7A): the present C3/C4 power measures detected no contralateral advantage surviving correction (contralateral − ipsilateral: acute −0.004 [−0.018, +0.011], break reference +0.019; chronic +0.008 [+0.002, +0.016], Holm p = 0.11); left-vs-right AUC of the fixed score −(C3 − C4) was 0.513 (acute; deviation from 0.5 CI −0.009 to +0.035) and 0.527 (chronic, Holm p = 0.054), in the same direction as the CSP left/right re-analysis in S2 and the 48.3–53.1% accuracy of the CSP/FBCSP pipelines of Cruz et al. (Cruz et al., 2025) (their EEGNet reached 69.4–71.9%; AUC and accuracy are not the same quantity); LDA on the same features gave 0.450 in the acute data, below 0.5 but not surviving correction (unadjusted p = 0.007, Holm p = 0.068 in family G1)—the fixed score is unaffected, the anomaly is compatible with anticorrelation from fold-wise class-prior shifts in LDA, and scores were not flipped post hoc. EOG-regression control for the Riemannian classifier (G4/G5): under the cue reference, raw 0.790 → with one extra 0.5–40 Hz causal filter stage (including repeated notch and padding) 0.943 (+0.152 [0.122, 0.184], 49/1 patients) → with EOG regression after that stage 0.798 (regression relative to the matched filter-only control −0.145 [−0.175, −0.116], 2/48 patients, Holm p < 0.001; net difference relative to raw +0.008); the rule went 0.649 → 0.671 → 0.655 (regression relative to filter-only −0.016). Under the break reference the three values were 0.789 → 0.788 → 0.779 (regression relative to filter-only −0.009, Holm p = 0.11), rule 0.623 → 0.623 → 0.644. The Riemannian classifier is thus highly sensitive to the preprocessing chain under the cue reference: one extra filter stage raised it by 0.15 and EOG regression under the same filtering lowered it by 0.15, the two cancelling; the sources of the two steps are separated in the targeted-check section: the first is the start-up transient of the 0.5 Hz high-pass (it disappears with 3-s padding or zero-phase filtering), and the second was repeated with 3-s padding (targeted-check section).
 
 
 ## S9.7 Detectability is a range, not a number
 
-Under the four main settings the fixed rule's mean per-patient AUC was 0.601–0.771 (lowest in severely impaired chronic patients with 11 channels and daily sessions; highest for upper-limb MI versus fixation-period rest), with above-0.7 proportions from 1/14 to 17/24. This is a range of patient means under four analysis settings, not a range of individual AUCs nor a bound on MI detectability after stroke; population severity, the nature and visual content of the reference period, channel count and analysis input all differ and their contributions cannot be separated. A "proportion of detectable stroke patients" reported from one dataset is determined by that dataset's paradigm.
+Under the four main settings the fixed rule's mean per-patient AUC was 0.601–0.773 (lowest in severely impaired chronic patients with 11 channels and daily sessions; highest for upper-limb MI versus fixation-period rest), with above-0.7 proportions from 1/14 to 15/22. This is a range of patient means under four analysis settings, not a range of individual AUCs nor a bound on MI detectability after stroke; population severity, the nature and visual content of the reference period, channel count and analysis input all differ and their contributions cannot be separated. A "proportion of detectable stroke patients" reported from one dataset is determined by that dataset's paradigm.
 
 
 ## S9.8 Relation to prior work.* Ang et al. answered how many patients are detectable
@@ -1627,14 +1627,14 @@ Pre-specified montages: seven motor-area channels (FC3/FC4/C3/C4/CP3/CP4/Cz) wit
 
 The patient was the unit of analysis. Paired comparisons used Wilcoxon signed-rank tests (SciPy exact method for n ≤ 25; zero differences dropped; average ranks for ties) with Holm correction within pre-specified families: F1–F3 acute reference windows (F1 main, exploratory choice; F2/F3 sensitivity), F4 chronic within-session, F5 chronic deployment, F6 prefix update, F7 paretic hand, F8 input-matched controls, F9 controls, F10/F11 source sensitivity (two windows), F12/F13 distal reference and incremental information (two windows), F14 early–later association. Mean paired differences with patient-bootstrap 95% intervals (uncorrected) and Hodges–Lehmann location estimates with bootstrap intervals are reported alongside; tests and intervals are not inversions of each other. *Hierarchy of hypotheses.* Primary (confirmatory, Holm-corrected within family): the detector comparisons of main-text Table 2 (rule vs LDA, rule vs CSP, Riemannian vs rule) and the within-minus-fixed comparisons of main-text Table 3. Secondary: the prefix-update gains, the design contrast and the specificity controls. Exploratory: band/occipital, lateralisation, EOG-regression, filter-transient and held-out window-sensitivity analyses. Conclusions in the Discussion are stated at the level of the corresponding tier, and uncorrected intervals are never used to carry a confirmatory claim. Additional families F15–F36 for the Tianjin datasets, numbered in order of appearance in `docs/tianjin_stats.md` (paretic-hand AH/SF within-session per time point and deployment; lower-limb within-session per design and time point, design contrast, deployment), with Hodges–Lehmann estimates reported alongside. A lower-limb sensitivity restricted to runs containing both trial types was identical to the main analysis because all runs were mixed.
 
-## S10 Analyses added in revision (R1)
+## S10 Robustness and validity checks
 
-All analyses in this section were added in response to review. They use the same data, windows, filters and physical-trial folds as the main analysis unless stated, and do not replace any number of the main text or of S1–S9. The patient is the unit of analysis (chronic: unweighted mean over the patient's sessions); intervals are patient-bootstrap 95% CIs of the mean, drawn afresh for this section (seed 0 for each quantity), so where a quantity of the main-text tables is repeated here its interval can differ in the third decimal; the main-text tables are retained. Columns labelled p report unadjusted Wilcoxon signed-rank p-values on the per-patient values; columns labelled p_Holm report Holm-adjusted values. Each paired-comparison table defines one correction family; in S10.7 the family comprises the four detector tests within each dataset, and in S10.9 the limb-comparison family comprises all rows of that table. The high-frequency and increment-summary tables report unadjusted p-values only. Bootstrap intervals describe uncertainty in the patient mean, whereas signed-rank tests assess location using signed ranks; their conclusions need not coincide. Amplitude trimming, EOG regression and the recentring step of S10.3 are label-free steps computed over a whole recording, run or trial, test windows included; they are offline sensitivity analyses. Generated by `code/make_supplement_r1.py` from `results/paper2_r1/`.
+All analyses in this section are post hoc. They use the same data, windows, filters and physical-trial folds as the main analysis unless stated, and do not replace any analysis of the main text or of S1–S9. The patient is the unit of analysis (chronic: unweighted mean over the patient's sessions); intervals are patient-bootstrap 95% CIs of the mean, drawn afresh for this section (percentile intervals from 10,000 resamples of patients; seed 0 for each quantity), so where a quantity of the main-text tables is repeated here its interval can differ in the third decimal; the main-text tables are retained. Paired differences are computed from unrounded per-patient values and can differ in the last digit from the difference of two displayed means. Columns labelled p report unadjusted Wilcoxon signed-rank p-values on the per-patient values; columns labelled p_Holm report Holm-adjusted values. Each paired-comparison table defines one correction family; in S10.7 the family comprises the four detector tests within each dataset, and in S10.9 the limb-comparison family comprises all rows of that table. The high-frequency and increment-summary tables report unadjusted p-values only. Bootstrap intervals describe uncertainty in the patient mean, whereas signed-rank tests assess location using signed ranks; their conclusions need not coincide. In this section, signed-rank p-values for up to 25 non-zero differences are exact and use midranks (the sign-flip distribution of the statistic, which stays exact when absolute differences are tied), and the normal approximation is used for larger samples; differences are rounded to 12 decimals before zeros are dropped and before patients are counted as higher or lower. Zero-variance channel screening in the Tianjin data and the common-channel set of S10.3 are determined on whole recordings without labels; no channel was removed (29, 11, 59 and 59 channels). Amplitude trimming, EOG regression and the recentring step of S10.3 are label-free steps computed over a whole recording, run or trial, test windows included; they are offline sensitivity analyses. Generated by `code/make_supplement_r1.py` from `results/paper2_r1/`.
 
 
 ## S10.1 Detector summary per dataset
 
-Mean per-patient AUC [95% CI], between-patient SD, number of patients with AUC > 0.7, and windows per patient (chronic: per session) in the main setting of each dataset. The means reproduce Table 2 of the main text.
+Mean per-patient AUC [95% CI], between-patient SD, number of patients with AUC > 0.7, and windows per patient (chronic: per session) in the main setting of each dataset. Window counts are means over patients, rounded to integers (chronic: mean over a patient's sessions first, then over patients; the number of trials differs between patients and sessions). The means reproduce Table 2 of the main text.
 
 | Dataset | n | MI / reference windows | Detector | Mean AUC [95% CI] | SD | AUC > 0.7 |
 |---|---|---|---|---|---|---|
@@ -1658,7 +1658,7 @@ Mean per-patient AUC [95% CI], between-patient SD, number of patients with AUC >
 
 ## S10.2 Equal tuning budget
 
-Each trained detector was given six candidate configurations, selected inside every training fold by three-fold cross-validation over physical trials (pooled inner out-of-fold AUC; fold seed 1) and refitted on the whole training fold. Two-feature LDA: band (8–30, 8–13, 13–30 Hz) × covariance shrinkage (none, Ledoit–Wolf). CSP+LDA: filter pairs (1, 2, 3) × LDA shrinkage (none, Ledoit–Wolf). Riemannian TS+LR: inverse regularisation C ∈ {0.01, 0.03, 0.1, 0.3, 1, 10}. The fixed rule has no tunable parameter. "Untuned" is the main-text configuration (8–30 Hz, no shrinkage; two filter pairs, no shrinkage; C = 1).
+Each trained detector was given six candidate configurations, selected inside every training fold by three-fold cross-validation over physical trials (pooled inner out-of-fold AUC; fold seed 1) and refitted on the whole training fold. The CSP class-mean covariances are regularised by 10⁻⁶ × tr(C)/n × I (n: number of channels) in all four datasets in this section, and in the chronic and Tianjin datasets in the main text and S1–S9; the acute analyses of the main text and S1–S9 do not use the term, with which the untuned CSP+LDA AUC of three acute patients changes by at most 0.000625 and the acute mean by less than 0.00001 (main-text Table 2 is unchanged to three decimals). Two-feature LDA: band (8–30, 8–13, 13–30 Hz) × covariance shrinkage (none, Ledoit–Wolf). CSP+LDA: filter pairs (1, 2, 3) × LDA shrinkage (none, Ledoit–Wolf). Riemannian TS+LR: inverse regularisation C ∈ {0.01, 0.03, 0.1, 0.3, 1, 10}. The fixed rule has no tunable parameter. "Untuned" is the main-text configuration (8–30 Hz, no shrinkage; two filter pairs, no shrinkage; C = 1).
 
 | Dataset | Detector | Untuned | Tuned (nested) |
 |---|---|---|---|
@@ -1681,11 +1681,11 @@ Acute (cue reference):
 |---|---|---|---|---|---|---|
 | Two-feature LDA: tuned − untuned | 50 | +0.013 | [-0.002, +0.028] | 27/23 | 0.144 | 0.431 |
 | CSP+LDA: tuned − untuned | 50 | +0.023 | [+0.011, +0.037] | 33/17 | 0.001 | 0.007 |
-| Riemannian TS+LR: tuned − untuned | 50 | -0.004 | [-0.010, +0.002] | 23/25 | 0.281 | 0.563 |
+| Riemannian TS+LR: tuned − untuned | 50 | -0.004 | [-0.010, +0.002] | 23/25 | 0.277 | 0.554 |
 | Tuned Riemannian − fixed rule | 50 | +0.137 | [+0.107, +0.167] | 46/4 | < 0.001 | < 0.001 |
 | Tuned Riemannian − tuned CSP+LDA | 50 | +0.082 | [+0.061, +0.104] | 42/8 | < 0.001 | < 0.001 |
-| Tuned CSP+LDA − fixed rule | 50 | +0.055 | [+0.018, +0.093] | 30/20 | 0.012 | 0.046 |
-| Tuned two-feature LDA − fixed rule | 50 | +0.005 | [-0.014, +0.024] | 24/26 | 0.765 | 0.765 |
+| Tuned CSP+LDA − fixed rule | 50 | +0.055 | [+0.018, +0.093] | 30/20 | 0.012 | 0.047 |
+| Tuned two-feature LDA − fixed rule | 50 | +0.005 | [-0.014, +0.024] | 24/26 | 0.761 | 0.761 |
 
 Chronic (per-patient mean over sessions):
 
@@ -1703,7 +1703,7 @@ Lower-limb (MI vs idle, first assessment):
 
 | Comparison | n | mean diff. | bootstrap 95% CI | +/− patients | p | p_Holm |
 |---|---|---|---|---|---|---|
-| Two-feature LDA: tuned − untuned | 25 | +0.019 | [+0.005, +0.034] | 16/9 | 0.045 | 0.090 |
+| Two-feature LDA: tuned − untuned | 25 | +0.019 | [+0.005, +0.034] | 16/9 | 0.043 | 0.086 |
 | CSP+LDA: tuned − untuned | 25 | +0.019 | [+0.008, +0.030] | 18/7 | 0.002 | 0.009 |
 | Riemannian TS+LR: tuned − untuned | 25 | -0.006 | [-0.010, -0.003] | 6/19 | 0.002 | 0.009 |
 | Tuned Riemannian − fixed rule | 25 | +0.174 | [+0.129, +0.222] | 25/0 | < 0.001 | < 0.001 |
@@ -1721,7 +1721,7 @@ Paretic-hand (MI vs late rest, first assessment):
 | Tuned Riemannian − fixed rule | 22 | +0.123 | [+0.094, +0.156] | 22/0 | < 0.001 | < 0.001 |
 | Tuned Riemannian − tuned CSP+LDA | 22 | +0.046 | [+0.027, +0.069] | 20/2 | < 0.001 | < 0.001 |
 | Tuned CSP+LDA − fixed rule | 22 | +0.077 | [+0.055, +0.101] | 20/2 | < 0.001 | < 0.001 |
-| Tuned two-feature LDA − fixed rule | 22 | +0.003 | [-0.008, +0.014] | 11/11 | 0.503 | 1.000 |
+| Tuned two-feature LDA − fixed rule | 22 | +0.003 | [-0.008, +0.014] | 11/11 | 0.508 | 1.000 |
 
 Selected configurations (count over patients/sessions × five outer folds):
 
@@ -1735,7 +1735,7 @@ Selected configurations (count over patients/sessions × five outer folds):
 
 ## S10.3 Leave-one-patient-out evaluation
 
-For each held-out patient, the trained detectors were fitted on all windows of the other patients of the same dataset (first assessment; chronic: all sessions) and applied to the held-out patient without using that patient's MI labels (the reference-normalised LDA uses reference-period membership in the held-out recording, see below); AUC was computed per held-out patient (chronic: per session, then averaged). "Unaligned": tangent space at the Riemannian mean of the training patients' mean covariances; CSP on the pooled covariances; LDA on raw C3/C4 log-power. "Aligned": every recording (patient; chronic: session) is first re-centred by its own mean covariance over all its windows (no labels) [Zanini et al. 2018]; for the two-feature LDA the recording's own reference-window median is subtracted (reference-period membership required, as for the rule). OAS covariances; channels common to all patients. The fixed rule uses no data from other patients, so its within-patient value applies unchanged.
+For each held-out patient, the trained detectors were fitted on all windows of the other patients of the same dataset (first assessment; chronic: all sessions) and applied to the held-out patient without using that patient's MI labels (the reference-normalised LDA uses reference-period membership in the held-out recording, see below); AUC was computed per held-out patient (chronic: per session, then averaged). "Unaligned": tangent space at the Riemannian mean of the mean covariances of the training recordings (each chronic session is one recording; the classifier is fitted on all training windows pooled); CSP on the pooled covariances; LDA on raw C3/C4 log-power. "Aligned": every recording (patient; chronic: session) is first re-centred by its own mean covariance over all its windows (no labels) [Zanini et al. 2018]; for the two-feature LDA the recording's own reference-window median is subtracted (reference-period membership required, as for the rule). Re-centring replaces every covariance C of a recording by M^(−1/2) C M^(−1/2), where M is the affine-invariant Riemannian mean of all OAS covariances of that recording; the tangent space is then taken at the identity. OAS covariances; channels common to all patients. The duplicated recordings are excluded as in the main analysis, so no recording is on both sides of a split. The detectors differ in their access to the held-out recording: the unaligned ones use none of it, the aligned ones its unlabelled windows, the reference-normalised LDA its reference-period membership, and the fixed rule keeps its within-patient reference. CSP is computed here from the OAS covariances, whereas the within-patient CSP uses raw second moments, so the CSP rows are not strictly comparable with Table 2. The fixed rule uses no data from other patients, so its within-patient value applies unchanged. The comparison with within-patient training changes the training population and the size of the training set as well as the availability of patient-specific labels. The intervals describe variation across held-out patients for the models actually fitted; they do not include the uncertainty of re-drawing the training cohort.
 
 | Detector | Acute (n = 50; 29 ch) | Chronic (n = 14; 11 ch) | Lower-limb (n = 25; 59 ch) | Paretic-hand (n = 22; 59 ch) |
 |---|---|---|---|---|
@@ -1756,8 +1756,8 @@ Acute (cue reference):
 | Riemannian unaligned − within patient | 50 | -0.096 | [-0.125, -0.067] | 5/45 | < 0.001 | < 0.001 |
 | Riemannian aligned − fixed rule | 50 | +0.064 | [+0.041, +0.087] | 39/11 | < 0.001 | < 0.001 |
 | Riemannian unaligned − fixed rule | 50 | +0.045 | [+0.020, +0.070] | 32/18 | 0.003 | 0.010 |
-| CSP+LDA aligned − fixed rule | 50 | +0.011 | [-0.018, +0.039] | 30/20 | 0.404 | 0.404 |
-| Two-feature LDA reference-normalised − fixed rule | 50 | +0.008 | [+0.001, +0.015] | 30/20 | 0.078 | 0.156 |
+| CSP+LDA aligned − fixed rule | 50 | +0.011 | [-0.018, +0.039] | 30/20 | 0.401 | 0.401 |
+| Two-feature LDA reference-normalised − fixed rule | 50 | +0.008 | [+0.001, +0.015] | 29/20 | 0.077 | 0.153 |
 
 Chronic (per-patient mean over sessions):
 
@@ -1779,7 +1779,7 @@ Lower-limb (MI vs idle, first assessment):
 | Riemannian aligned − fixed rule | 25 | +0.034 | [-0.007, +0.077] | 15/10 | 0.200 | 0.601 |
 | Riemannian unaligned − fixed rule | 25 | +0.015 | [-0.032, +0.063] | 13/12 | 0.596 | 1.000 |
 | CSP+LDA aligned − fixed rule | 25 | +0.061 | [+0.007, +0.112] | 19/6 | 0.004 | 0.015 |
-| Two-feature LDA reference-normalised − fixed rule | 25 | -0.003 | [-0.014, +0.009] | 14/11 | 0.895 | 1.000 |
+| Two-feature LDA reference-normalised − fixed rule | 25 | -0.003 | [-0.014, +0.009] | 14/11 | 0.879 | 1.000 |
 
 Paretic-hand (MI vs late rest, first assessment):
 
@@ -1789,13 +1789,13 @@ Paretic-hand (MI vs late rest, first assessment):
 | Riemannian unaligned − within patient | 22 | -0.161 | [-0.188, -0.132] | 1/21 | < 0.001 | < 0.001 |
 | Riemannian aligned − fixed rule | 22 | -0.026 | [-0.051, -0.001] | 5/17 | 0.050 | 0.150 |
 | Riemannian unaligned − fixed rule | 22 | -0.033 | [-0.057, -0.007] | 5/17 | 0.025 | 0.101 |
-| CSP+LDA aligned − fixed rule | 22 | +0.006 | [-0.023, +0.037] | 13/9 | 0.849 | 0.965 |
-| Two-feature LDA reference-normalised − fixed rule | 22 | +0.003 | [-0.006, +0.012] | 15/7 | 0.483 | 0.965 |
+| CSP+LDA aligned − fixed rule | 22 | +0.006 | [-0.023, +0.037] | 13/9 | 0.849 | 0.955 |
+| Two-feature LDA reference-normalised − fixed rule | 22 | +0.003 | [-0.006, +0.012] | 15/7 | 0.477 | 0.955 |
 
 
 ## S10.4 Onset-excluded windows and the filter transient
 
-"Late MI windows": only MI windows starting at least 2 s after the imagery cue (acute 2.0–3.5 s after MI onset; chronic 11.5–13.0 s; lower-limb 2.0–3.5 and 3.5–5.0 s after task onset in both MI and idle trials, so that the idle-trial reference windows move with the MI windows; paretic-hand 2.5–4.0 and 4.0–5.5 s after MI onset); reference windows unchanged in the other three datasets. In the acute and chronic data the MI class is halved to one window per trial.
+"Late MI windows": only MI windows starting at least 2 s after the onset of the MI period (acute 2.0–3.5 s after MI onset, i.e. 4.0–5.5 s after the visual cue appears; chronic 11.5–13.0 s; lower-limb 2.0–3.5 and 3.5–5.0 s after task onset in both MI and idle trials, so that the idle-trial reference windows move with the MI windows; paretic-hand 2.5–4.0 and 4.0–5.5 s after MI onset); reference windows unchanged in the other three datasets. In the acute and chronic data the MI class is halved to one window per trial, so the differences from the main setting reflect the changed set and number of windows as well as their latency.
 
 | Dataset | Detector | Main setting | Late MI windows |
 |---|---|---|---|
@@ -1822,7 +1822,7 @@ Acute (cue reference):
 |---|---|---|---|---|---|---|
 | Fixed rule: late MI windows − main | 50 | -0.006 | [-0.016, +0.003] | 22/27 | 0.227 | 0.485 |
 | Two-feature LDA: late MI windows − main | 50 | -0.017 | [-0.028, -0.006] | 17/33 | 0.005 | 0.021 |
-| CSP+LDA: late MI windows − main | 50 | -0.003 | [-0.021, +0.015] | 26/24 | 0.851 | 0.851 |
+| CSP+LDA: late MI windows − main | 50 | -0.003 | [-0.021, +0.015] | 26/23 | 0.858 | 0.858 |
 | Riemannian TS+LR: late MI windows − main | 50 | -0.014 | [-0.028, -0.000] | 24/26 | 0.162 | 0.485 |
 | Late MI windows: Riemannian − rule | 50 | +0.134 | [+0.099, +0.168] | 43/7 | < 0.001 | < 0.001 |
 
@@ -1840,7 +1840,7 @@ Lower-limb (MI vs idle, first assessment):
 
 | Comparison | n | mean diff. | bootstrap 95% CI | +/− patients | p | p_Holm |
 |---|---|---|---|---|---|---|
-| Fixed rule: late MI windows − main | 25 | -0.025 | [-0.054, +0.003] | 9/16 | 0.200 | 0.400 |
+| Fixed rule: late MI windows − main | 25 | -0.025 | [-0.054, +0.003] | 9/16 | 0.198 | 0.396 |
 | Two-feature LDA: late MI windows − main | 25 | -0.012 | [-0.045, +0.021] | 9/16 | 0.508 | 0.508 |
 | CSP+LDA: late MI windows − main | 25 | -0.062 | [-0.084, -0.040] | 5/20 | < 0.001 | < 0.001 |
 | Riemannian TS+LR: late MI windows − main | 25 | -0.057 | [-0.081, -0.034] | 4/21 | < 0.001 | < 0.001 |
@@ -1867,12 +1867,12 @@ Filter transient × reference-window position (acute, n = 50). The extra causal 
 | 0.5–40 Hz, 3-s padding | 0.25–1.75 s | 0.650 [0.621, 0.678] | 0.788 [0.753, 0.822] |
 | 0.5–40 Hz, 3-s padding | 0.5–2.0 s | 0.643 [0.615, 0.671] | 0.774 [0.737, 0.810] |
 
-Description of the transient: per patient, the median over trials and channels of the difference in natural-log variance of the 0.5–40 Hz signal between 1-s and 3-s padding was +5.99 (reference window at 0.25 s; a variance ratio of about 400), +3.95 (reference window at 0.5 s; ratio about 50), +0.09 (first MI window, 2.5 s after trial onset) and +0.00 (second MI window): the start-up response of the high-pass section to the signal level at the epoch edge is a slowly decaying offset confined to the beginning of the epoch.
+Description of the transient: the difference in natural-log variance of the 0.5–40 Hz signal between 1-s and 3-s padding (median over trials and channels within each patient, then mean over the 50 patients) was +5.99 (reference window at 0.25 s; a variance ratio of about 400), +3.95 (reference window at 0.5 s; ratio about 50), +0.09 (first MI window, 2.5 s after trial onset) and +0.00 (second MI window): the start-up response of the high-pass section to the signal level at the epoch edge is a slowly decaying offset, strongest near the beginning of the epoch and largely attenuated by the first MI window. The ratios refer to the output of the 0.5–40 Hz stage; the classifier input is the 8–30 Hz covariance computed after it.
 
 
-## S10.5 Alternative reference window specified in revision
+## S10.5 Alternative reference window
 
-An alternative 1.5-s reference window anchored to a protocol-specific event was specified during revision, before its results were inspected. The anchoring event differs between protocols. Acute: cue period 0.5–2.0 s (ends at MI onset). Chronic: preparation period 7.5–9.0 s (after the end of the tactile priming; ends at the MI cue). Paretic-hand: fixation period 5.5–7.0 s (single window; ends at the preparation circle, 1 s before the MI picture). Lower-limb: fixation period 1.5–3.0 s of the same MI trial (ends at the text instruction, 1 s before task onset; this replaces the idle-trial reference, so the comparison with the main setting also contains the reference-design contrast of Section 3.2). MI windows as in the main setting. The analysis uses the data on which the main windows were explored and is a sensitivity analysis, not an independent validation.
+An alternative 1.5-s reference window anchored to a protocol-specific event was specified before its results were inspected. The anchoring event differs between protocols. Acute: cue period 0.5–2.0 s (ends at MI onset). Chronic: preparation period 7.5–9.0 s (after the end of the tactile priming; ends at the MI cue). Paretic-hand: 5.5–7.0 s after the rest marker (one window per trial, rest windows of all trials as in the main setting); in the nominal protocol this is the end of the 7-s fixation, followed by the 1-s preparation circle. The preparation circle has no marker; in the recorded events the MI marker follows the end of the window by a median 1.56 s (range 1.55–1.72 s; 1,761 trials). Lower-limb: fixation period 1.5–3.0 s of the same MI trial (ends at the text instruction, 1 s before task onset; this replaces the idle-trial reference, so the comparison with the main setting also contains the reference-design contrast of Section 3.2). MI windows as in the main setting. The analysis uses the data on which the main windows were explored and is a sensitivity analysis, not an independent validation.
 
 | Dataset | Detector | Main setting | Alternative reference |
 |---|---|---|---|
@@ -1897,9 +1897,9 @@ Acute (cue reference):
 
 | Comparison | n | mean diff. | bootstrap 95% CI | +/− patients | p | p_Holm |
 |---|---|---|---|---|---|---|
-| Fixed rule: alternative − main | 50 | -0.007 | [-0.013, -0.000] | 19/31 | 0.035 | 0.099 |
-| Two-feature LDA: alternative − main | 50 | -0.015 | [-0.027, -0.004] | 20/30 | 0.033 | 0.099 |
-| CSP+LDA: alternative − main | 50 | -0.007 | [-0.025, +0.009] | 22/28 | 0.484 | 0.484 |
+| Fixed rule: alternative − main | 50 | -0.007 | [-0.013, -0.000] | 19/31 | 0.035 | 0.100 |
+| Two-feature LDA: alternative − main | 50 | -0.015 | [-0.027, -0.004] | 20/30 | 0.033 | 0.100 |
+| CSP+LDA: alternative − main | 50 | -0.007 | [-0.025, +0.009] | 22/28 | 0.478 | 0.478 |
 | Riemannian TS+LR: alternative − main | 50 | -0.017 | [-0.029, -0.006] | 16/33 | 0.005 | 0.020 |
 | Alternative reference: Riemannian − rule | 50 | +0.131 | [+0.101, +0.160] | 44/6 | < 0.001 | < 0.001 |
 
@@ -1917,7 +1917,7 @@ Lower-limb (MI vs idle, first assessment):
 
 | Comparison | n | mean diff. | bootstrap 95% CI | +/− patients | p | p_Holm |
 |---|---|---|---|---|---|---|
-| Fixed rule: alternative − main | 25 | +0.019 | [-0.012, +0.048] | 15/10 | 0.182 | 0.182 |
+| Fixed rule: alternative − main | 25 | +0.019 | [-0.012, +0.048] | 15/10 | 0.175 | 0.175 |
 | Two-feature LDA: alternative − main | 25 | +0.058 | [+0.019, +0.096] | 19/6 | 0.003 | 0.010 |
 | CSP+LDA: alternative − main | 25 | +0.075 | [+0.038, +0.113] | 18/7 | 0.002 | 0.007 |
 | Riemannian TS+LR: alternative − main | 25 | +0.036 | [+0.006, +0.068] | 16/8 | 0.056 | 0.113 |
@@ -1927,16 +1927,16 @@ Paretic-hand (MI vs late rest, first assessment):
 
 | Comparison | n | mean diff. | bootstrap 95% CI | +/− patients | p | p_Holm |
 |---|---|---|---|---|---|---|
-| Fixed rule: alternative − main | 22 | -0.014 | [-0.021, -0.007] | 4/18 | 0.002 | 0.006 |
+| Fixed rule: alternative − main | 22 | -0.014 | [-0.021, -0.007] | 4/18 | 0.002 | 0.005 |
 | Two-feature LDA: alternative − main | 22 | -0.018 | [-0.027, -0.008] | 5/17 | 0.001 | 0.005 |
 | CSP+LDA: alternative − main | 22 | +0.001 | [-0.014, +0.015] | 10/12 | 0.899 | 0.899 |
-| Riemannian TS+LR: alternative − main | 22 | -0.005 | [-0.013, +0.002] | 8/14 | 0.262 | 0.523 |
+| Riemannian TS+LR: alternative − main | 22 | -0.005 | [-0.013, +0.002] | 8/14 | 0.248 | 0.496 |
 | Alternative reference: Riemannian − rule | 22 | +0.137 | [+0.108, +0.169] | 22/0 | < 0.001 | < 0.001 |
 
 
 ## S10.6 Operating points at defined thresholds
 
-Thresholds were fixed on the training folds only. Fixed rule: Youden index on the training-fold scores ("Youden"), or the 80th percentile of the training-fold reference-window scores ("reference percentile", no MI labels). Trained detectors (default configurations of the main analysis, not the tuned ones of S10.2): Youden index on inner (three-fold, physical-trial) out-of-fold scores of the training fold. Sensitivity, specificity and balanced accuracy (BA) are computed on the pooled test folds. "First / any window": proportion of MI trials detected in the first MI window (decision available 2.0 s after the imagery cue in the acute and lower-limb data, 2.5 s in the chronic and paretic-hand data) or in either MI window (3.5 / 4.0 s). The last column converts specificity into the number of false-positive windows per minute of reference period if consecutive non-overlapping 1.5-s windows were classified independently (40 windows per minute × (1 − specificity)); it is a window-level figure, not a measured continuous-operation false-trigger rate.
+Thresholds were fixed on the training folds only. Fixed rule: Youden index on the training-fold scores ("Youden"), or the 80th percentile of the training-fold reference-window scores ("reference percentile", no MI labels). Trained detectors (default configurations of the main analysis, not the tuned ones of S10.2): Youden index on inner (three-fold, physical-trial) out-of-fold scores of the training fold; this threshold is transferred without recalibration to the default model refitted on the whole training fold, so changes of score scale or intercept after refitting affect the operating point (not the AUC). Sensitivity, specificity and balanced accuracy (BA) are computed on the pooled test folds. "First / any window": proportion of MI trials detected in the first MI window (the window ends 2.0 s after the onset of the MI or task period in the acute and lower-limb data and 2.5 s after it in the chronic and paretic-hand data; in the acute data the MI period starts 2 s after the visual cue appears) or in either MI window (3.5 / 4.0 s). These times are the ends of the analysed windows; they exclude processing delay and any temporal gating. The last column converts specificity into the number of false-positive windows per minute of reference period at 40 non-overlapping 1.5-s windows per minute (40 × (1 − specificity)); it is a window-level figure, not a measured continuous-operation false-trigger rate.
 
 | Dataset | Detector | Sensitivity | Specificity | BA [95% CI] | MI trials detected: first / any window | False-positive windows per min (window-level) |
 |---|---|---|---|---|---|---|
@@ -1964,26 +1964,26 @@ Thresholds were fixed on the training folds only. Fixed rule: Youden index on th
 
 ## S10.7 Permutation and window-position checks
 
-(a) Label permutation, a run-time check of the fold logic for the default rule and Riemannian pipelines: window labels were permuted 20 times per recording and the pipelines re-run on the unchanged folds; mean AUC over permutations, then over patients. (b) Window-position contrasts: both "classes" are windows of the same kind of period at two latencies of the same physical trial, so that no MI-versus-reference difference is defined; the two positions can still differ in sustained activity, preparation and the decay of cue responses, so the contrast does not isolate time as such. Acute: MI window 2.0–3.5 s versus MI window 0.5–2.0 s. Chronic: preparation 3.0–4.5 s versus 0.5–2.0 s. Lower-limb: idle-trial task period 2.0–3.5 s versus 0.5–2.0 s. Paretic-hand: rest 5.5–7.0 s versus 4.0–5.5 s. p: signed-rank test of the per-patient AUCs against 0.5; Holm across the four detectors of a dataset.
+(a) Label permutation, a negative control for spurious discrimination under shuffled window labels (default rule and Riemannian pipelines; trial separation itself is enforced by an assertion of empty train/test trial intersection): window labels were permuted 20 times across all windows of a recording (not within folds, and without keeping the windows of a trial together). For every permutation the rule's reference median was re-estimated from the training-fold windows carrying the permuted reference label and the logistic regression was refitted; folds, tangent-space reference points and scalers, which use no labels, were unchanged. AUC is pooled over the test folds, averaged over permutations and then over patients; the intervals are bootstrap CIs of the patient mean, not permutation null distributions. The check is sensitive to gross label-dependent leakage; it does not exclude dependence introduced by continuous preprocessing or by trial structure. Recomputed from the stored per-window covariances with the same permutations, the pooled AUC was 0.496–0.500 (rule) and 0.491–0.495 (Riemannian), and the mean of the five test-fold AUCs was 0.496–0.500 and 0.497–0.505 (`permfold_*.json`); the systematic shortfall of the Riemannian classifier below 0.5 is thus largely removed by fold-wise scoring, consistent with the fold-specific score offsets described in Section 2.3 of the main text and in S1.4. (b) Window-position contrasts: both "classes" are windows of the same kind of period at two latencies of the same physical trial, so that no MI-versus-reference difference is defined; the two positions can still differ in sustained activity, preparation and the decay of cue responses, so the contrast does not isolate time as such. In every dataset the later window is the positive class and the rule's reference median is estimated from the earlier windows of the training folds, so a rule AUC below 0.5 means higher power in the later window. Acute: MI window 2.0–3.5 s versus MI window 0.5–2.0 s. Chronic: preparation 3.0–4.5 s versus 0.5–2.0 s. Lower-limb: idle-trial task period 2.0–3.5 s versus 0.5–2.0 s. Paretic-hand: rest 5.5–7.0 s versus 4.0–5.5 s. p: signed-rank test of the per-patient AUCs against 0.5; Holm across the four detectors of a dataset.
 
 | Dataset | Permuted labels: rule | Permuted labels: Riemannian | Window position: Fixed rule | Window position: Two-feature LDA | Window position: CSP+LDA | Window position: Riemannian TS+LR |
 |---|---|---|---|---|---|---|
 | Acute (cue reference) | 0.496 [0.492, 0.498] | 0.491 [0.486, 0.496] | 0.480 [0.458, 0.501]; p = 0.090, p_Holm = 0.179 | 0.515 [0.490, 0.542]; p = 0.385, p_Holm = 0.385 | 0.566 [0.538, 0.596]; p < 0.001, p_Holm < 0.001 | 0.600 [0.568, 0.633]; p < 0.001, p_Holm < 0.001 |
 | Chronic (per-patient mean over sessions) | 0.499 [0.498, 0.500] | 0.493 [0.491, 0.494] | 0.461 [0.430, 0.491]; p = 0.042, p_Holm = 0.042 | 0.548 [0.528, 0.571]; p < 0.001, p_Holm < 0.001 | 0.583 [0.565, 0.602]; p < 0.001, p_Holm < 0.001 | 0.607 [0.584, 0.633]; p < 0.001, p_Holm < 0.001 |
-| Lower-limb (MI vs idle, first assessment) | 0.497 [0.493, 0.501] | 0.495 [0.491, 0.500] | 0.548 [0.528, 0.567]; p < 0.001, p_Holm < 0.001 | 0.513 [0.487, 0.538]; p = 0.426, p_Holm = 0.482 | 0.516 [0.484, 0.546]; p = 0.241, p_Holm = 0.482 | 0.581 [0.548, 0.616]; p < 0.001, p_Holm < 0.001 |
-| Paretic-hand (MI vs late rest, first assessment) | 0.500 [0.496, 0.503] | 0.491 [0.486, 0.495] | 0.535 [0.519, 0.551]; p = 0.001, p_Holm = 0.004 | 0.503 [0.478, 0.526]; p = 0.406, p_Holm = 0.420 | 0.515 [0.495, 0.535]; p = 0.210, p_Holm = 0.420 | 0.522 [0.497, 0.547]; p = 0.113, p_Holm = 0.339 |
+| Lower-limb (MI vs idle, first assessment) | 0.497 [0.493, 0.501] | 0.495 [0.491, 0.500] | 0.548 [0.528, 0.567]; p < 0.001, p_Holm < 0.001 | 0.513 [0.487, 0.538]; p = 0.430, p_Holm = 0.487 | 0.516 [0.484, 0.546]; p = 0.244, p_Holm = 0.487 | 0.581 [0.548, 0.616]; p < 0.001, p_Holm < 0.001 |
+| Paretic-hand (MI vs late rest, first assessment) | 0.500 [0.496, 0.503] | 0.491 [0.486, 0.495] | 0.535 [0.519, 0.551]; p = 0.001, p_Holm = 0.004 | 0.503 [0.478, 0.526]; p = 0.406, p_Holm = 0.414 | 0.515 [0.495, 0.535]; p = 0.207, p_Holm = 0.414 | 0.522 [0.497, 0.547]; p = 0.113, p_Holm = 0.339 |
 
 
 ## S10.8 Artefact controls
 
-None of the four datasets contains EMG channels. (a) High-frequency proxy: fixed rule on the mean 55–95 Hz log-power of the temporal channels (acute FT7, FT8, T3, T4, TP7, TP8; Tianjin FT7, FT8, T7, T8, TP7, TP8; chronic: all 11 channels, no temporal coverage); the rule scores a power decrease, so AUC < 0.5 indicates higher high-frequency power during MI; an AUC above 0.5 does not exclude myogenic differences between the periods (for example higher muscle tone during reference periods). (b) Amplitude trimming: the 20% of windows with the largest peak-to-peak amplitude on any channel (1–45 Hz) were discarded without reference to labels (percentile over all windows of the recording; folds are re-drawn on the remaining trials). (c) Fixed criterion: windows exceeding 150 µV peak-to-peak on any channel discarded (patients with fewer than 10 windows per class or 5 trials left are omitted). (d) EOG regression in the Tianjin data: per run, the four EOG channels (0.5–40 Hz) were regressed out of the 0.5–40 Hz EEG by least squares; "filter only" applies the same extra filter stage without regression (continuous recordings, so no epoch-onset transient arises).
+None of the four datasets contains EMG channels. (a) High-frequency proxy: fixed rule on the mean 55–95 Hz log-power of the temporal channels (acute FT7, FT8, T3, T4, TP7, TP8; Tianjin FT7, FT8, T7, T8, TP7, TP8; chronic: all 11 channels, no temporal coverage); the rule scores a power decrease, so AUC < 0.5 indicates higher high-frequency power during MI; an AUC above 0.5 does not exclude myogenic differences between the periods (for example higher muscle tone during reference periods). The power difference in the table is the difference between the median MI and the median reference log-power within a recording, averaged over a patient's sessions and then over patients. (b) Amplitude trimming: the 20% of windows with the largest peak-to-peak amplitude on any channel (1–45 Hz) were discarded without reference to labels (percentile over all windows of the recording; folds are re-drawn on the remaining trials, so the differences from the main setting include the effect of the changed partition). (c) Fixed criterion: windows exceeding 150 µV peak-to-peak (1–45 Hz) on any channel discarded (patients with fewer than 10 windows per class or 5 trials left are omitted; the percentage of windows kept is the mean over all patients of the dataset, the comparison uses the patients that remain). The percentile and the absolute criterion are post hoc sensitivity settings. The absolute criterion was not applied to the chronic data, whose released amplitudes are not on a common microvolt scale (per-session median peak-to-peak amplitude from about 1.2 × 10^−6 to 1.6 × 10^−2 in the stored units). (d) EOG regression in the Tianjin data: per run, the four EOG channels (0.5–40 Hz) were regressed out of the 0.5–40 Hz EEG by least squares; "filter only" applies the same extra filter stage without regression (continuous recordings, so no epoch-onset transient arises).
 
-| Dataset | High-frequency rule AUC | p vs 0.5 | MI − reference HF log-power | Rule: trimmed 20% | Riemannian: trimmed 20% |
+| Dataset | High-frequency rule AUC | p vs 0.5 | MI − reference HF log-power [95% CI] | Rule: trimmed 20% | Riemannian: trimmed 20% |
 |---|---|---|---|---|---|
-| Acute (cue reference) | 0.544 [0.514, 0.575] | 0.011 | -0.046 | 0.642 [0.610, 0.674] | 0.795 [0.752, 0.834] |
-| Chronic (per-patient mean over sessions) | 0.553 [0.514, 0.600] | 0.013 | -0.153 | 0.617 [0.572, 0.670] | 0.760 [0.722, 0.799] |
-| Lower-limb (MI vs idle, first assessment) | 0.532 [0.503, 0.565] | 0.173 | -0.047 | 0.670 [0.609, 0.733] | 0.843 [0.796, 0.886] |
-| Paretic-hand (MI vs late rest, first assessment) | 0.571 [0.537, 0.604] | 0.001 | -0.094 | 0.777 [0.726, 0.824] | 0.900 [0.859, 0.934] |
+| Acute (cue reference) | 0.544 [0.514, 0.575] | 0.011 | -0.046 [-0.080, -0.012] | 0.642 [0.610, 0.674] | 0.795 [0.752, 0.834] |
+| Chronic (per-patient mean over sessions) | 0.553 [0.514, 0.600] | 0.013 | -0.153 [-0.354, +0.005] | 0.617 [0.572, 0.670] | 0.760 [0.722, 0.799] |
+| Lower-limb (MI vs idle, first assessment) | 0.532 [0.503, 0.565] | 0.173 | -0.047 [-0.108, +0.008] | 0.670 [0.609, 0.733] | 0.843 [0.796, 0.886] |
+| Paretic-hand (MI vs late rest, first assessment) | 0.571 [0.537, 0.604] | 0.001 | -0.094 [-0.136, -0.051] | 0.777 [0.726, 0.824] | 0.900 [0.859, 0.934] |
 
 Acute (cue reference):
 
@@ -2009,10 +2009,10 @@ Lower-limb (MI vs idle, first assessment):
 | Riemannian TS+LR: trimmed 20% − main | 25 | -0.014 | [-0.030, +0.001] | 9/16 | 0.096 | 0.670 |
 | Fixed rule: ≤ 150 µV − main (windows kept 75%) | 24 | -0.012 | [-0.028, +0.002] | 8/14 | 0.147 | 0.879 |
 | Riemannian TS+LR: ≤ 150 µV − main (windows kept 75%) | 24 | -0.018 | [-0.035, -0.003] | 10/12 | 0.166 | 0.879 |
-| Fixed rule: filter only − raw | 25 | +0.001 | [-0.001, +0.003] | 13/12 | 0.791 | 1.000 |
-| Riemannian TS+LR: filter only − raw | 25 | +0.000 | [-0.001, +0.002] | 13/12 | 0.916 | 1.000 |
-| Fixed rule: EOG regression − filter only | 25 | -0.014 | [-0.027, -0.003] | 10/15 | 0.191 | 0.879 |
-| Riemannian TS+LR: EOG regression − filter only | 25 | -0.010 | [-0.015, -0.005] | 4/21 | < 0.001 | 0.003 |
+| Fixed rule: filter only − raw | 25 | +0.001 | [-0.001, +0.003] | 13/12 | 0.776 | 1.000 |
+| Riemannian TS+LR: filter only − raw | 25 | +0.000 | [-0.001, +0.002] | 12/12 | 0.905 | 1.000 |
+| Fixed rule: EOG regression − filter only | 25 | -0.014 | [-0.027, -0.003] | 10/15 | 0.193 | 0.879 |
+| Riemannian TS+LR: EOG regression − filter only | 25 | -0.010 | [-0.015, -0.005] | 4/20 | < 0.001 | 0.004 |
 
 Lower-limb, raw → filter only → filter + EOG regression: rule 0.677 → 0.677 → 0.663; Riemannian 0.857 → 0.857 → 0.847.
 
@@ -2024,12 +2024,56 @@ Paretic-hand (MI vs late rest, first assessment):
 | Riemannian TS+LR: trimmed 20% − main | 22 | -0.002 | [-0.009, +0.006] | 11/11 | 0.750 | 1.000 |
 | Fixed rule: ≤ 150 µV − main (windows kept 52%) | 18 | -0.014 | [-0.039, +0.008] | 8/10 | 0.671 | 1.000 |
 | Riemannian TS+LR: ≤ 150 µV − main (windows kept 52%) | 18 | -0.042 | [-0.103, +0.001] | 7/11 | 0.229 | 1.000 |
-| Fixed rule: filter only − raw | 22 | +0.001 | [-0.000, +0.002] | 13/9 | 0.305 | 1.000 |
-| Riemannian TS+LR: filter only − raw | 22 | +0.000 | [-0.001, +0.001] | 11/11 | 0.483 | 1.000 |
+| Fixed rule: filter only − raw | 22 | +0.001 | [-0.000, +0.002] | 13/9 | 0.286 | 1.000 |
+| Riemannian TS+LR: filter only − raw | 22 | +0.000 | [-0.001, +0.001] | 11/11 | 0.518 | 1.000 |
 | Fixed rule: EOG regression − filter only | 22 | -0.027 | [-0.047, -0.009] | 5/16 | 0.003 | 0.026 |
-| Riemannian TS+LR: EOG regression − filter only | 22 | -0.004 | [-0.008, -0.001] | 6/16 | 0.013 | 0.089 |
+| Riemannian TS+LR: EOG regression − filter only | 22 | -0.004 | [-0.008, -0.001] | 6/16 | 0.012 | 0.082 |
 
 Paretic-hand, raw → filter only → filter + EOG regression: rule 0.773 → 0.774 → 0.748; Riemannian 0.902 → 0.902 → 0.898.
+
+The two rules of the specificity audit under the same label-free controls (main-text Table 4): the distal rule (mean 8–30 Hz log-power of the distal channels: acute Fp1, Fp2, F7, F8, T5, T6, Oz, O1, O2; Tianjin Fp1, Fp2, F7, F8, P7, P8, Oz, O1, O2) and the occipital-alpha rule (mean 8–13 Hz log-power of O1, O2 and Oz). Amplitude trimming as in (b). EOG regression in the Tianjin datasets as above (four EOG channels, per run); in the acute data per trial on the two EOG channels after a 0.5–40 Hz stage with 3-s padding, compared with the same stage without regression (as in S8, G7). The chronic montage has neither distal nor occipital channels. The per-patient values of the main setting equal those of the main-text analysis, and the C3/C4 rule computed alongside reproduced the values of the tables above for every patient.
+
+| Dataset | Rule | Main setting | Trimmed 20% | Filter only | Filter + EOG regression |
+|---|---|---|---|---|---|
+| Acute (cue reference) | Distal rule | 0.660 [0.631, 0.688] | 0.658 [0.628, 0.687] | 0.662 [0.633, 0.690] | 0.642 [0.614, 0.669] |
+| Acute (cue reference) | Occipital-alpha rule | 0.641 [0.611, 0.671] | 0.632 [0.600, 0.664] | 0.643 [0.613, 0.672] | 0.643 [0.613, 0.672] |
+| Lower-limb (MI vs idle, first assessment) | Distal rule | 0.722 [0.675, 0.767] | 0.698 [0.647, 0.749] | 0.721 [0.674, 0.766] | 0.700 [0.656, 0.742] |
+| Lower-limb (MI vs idle, first assessment) | Occipital-alpha rule | 0.604 [0.557, 0.654] | 0.592 [0.545, 0.644] | 0.603 [0.557, 0.653] | 0.590 [0.550, 0.629] |
+| Paretic-hand (MI vs late rest, first assessment) | Distal rule | 0.758 [0.711, 0.801] | 0.756 [0.710, 0.799] | 0.759 [0.712, 0.802] | 0.743 [0.704, 0.780] |
+| Paretic-hand (MI vs late rest, first assessment) | Occipital-alpha rule | 0.637 [0.579, 0.692] | 0.633 [0.570, 0.693] | 0.636 [0.578, 0.692] | 0.628 [0.577, 0.678] |
+
+Acute (cue reference):
+
+| Comparison | n | mean diff. | bootstrap 95% CI | +/− patients | p | p_Holm |
+|---|---|---|---|---|---|---|
+| Distal rule: trimmed 20% − main | 50 | -0.002 | [-0.015, +0.010] | 24/26 | 0.896 | 1.000 |
+| Distal rule: filter only − raw | 50 | +0.002 | [+0.001, +0.003] | 33/16 | 0.001 | 0.004 |
+| Distal rule: EOG regression − filter only | 50 | -0.020 | [-0.032, -0.007] | 12/37 | < 0.001 | 0.002 |
+| Occipital-alpha rule: trimmed 20% − main | 50 | -0.009 | [-0.019, +0.001] | 19/31 | 0.141 | 0.423 |
+| Occipital-alpha rule: filter only − raw | 50 | +0.002 | [+0.001, +0.003] | 31/11 | < 0.001 | < 0.001 |
+| Occipital-alpha rule: EOG regression − filter only | 50 | -0.000 | [-0.013, +0.012] | 27/23 | 0.685 | 1.000 |
+
+Lower-limb (MI vs idle, first assessment):
+
+| Comparison | n | mean diff. | bootstrap 95% CI | +/− patients | p | p_Holm |
+|---|---|---|---|---|---|---|
+| Distal rule: trimmed 20% − main | 25 | -0.023 | [-0.038, -0.010] | 6/19 | 0.006 | 0.031 |
+| Distal rule: filter only − raw | 25 | -0.001 | [-0.002, +0.000] | 9/16 | 0.198 | 0.395 |
+| Distal rule: EOG regression − filter only | 25 | -0.021 | [-0.036, -0.008] | 7/18 | 0.002 | 0.012 |
+| Occipital-alpha rule: trimmed 20% − main | 25 | -0.011 | [-0.026, +0.003] | 10/15 | 0.120 | 0.360 |
+| Occipital-alpha rule: filter only − raw | 25 | -0.001 | [-0.001, +0.000] | 10/12 | 0.264 | 0.395 |
+| Occipital-alpha rule: EOG regression − filter only | 25 | -0.013 | [-0.032, +0.003] | 8/17 | 0.035 | 0.139 |
+
+Paretic-hand (MI vs late rest, first assessment):
+
+| Comparison | n | mean diff. | bootstrap 95% CI | +/− patients | p | p_Holm |
+|---|---|---|---|---|---|---|
+| Distal rule: trimmed 20% − main | 22 | -0.002 | [-0.015, +0.011] | 10/12 | 0.566 | 0.926 |
+| Distal rule: filter only − raw | 22 | +0.001 | [-0.001, +0.003] | 14/8 | 0.168 | 0.735 |
+| Distal rule: EOG regression − filter only | 22 | -0.016 | [-0.032, -0.000] | 10/12 | 0.098 | 0.590 |
+| Occipital-alpha rule: trimmed 20% − main | 22 | -0.004 | [-0.015, +0.008] | 10/12 | 0.463 | 0.926 |
+| Occipital-alpha rule: filter only − raw | 22 | -0.000 | [-0.001, +0.000] | 9/13 | 0.213 | 0.735 |
+| Occipital-alpha rule: EOG regression − filter only | 22 | -0.008 | [-0.024, +0.009] | 9/12 | 0.147 | 0.735 |
 
 
 ## S10.9 Central-beta increment: by dataset and imagined limb, spectral and spatial profile
@@ -2038,9 +2082,9 @@ Increment = AUC of LDA(occipital alpha + C3/C4 beta) − AUC of LDA(occipital al
 
 | Dataset | Trials | C3/C4 beta rule AUC | LDA(occipital alpha) AUC | Increment of central beta [95% CI] | +/− patients | p |
 |---|---|---|---|---|---|---|
-| Acute (cue reference) | all MI trials | 0.649 [0.618, 0.679] | 0.627 [0.593, 0.659] | +0.043 [+0.016, +0.072] | 26/24 | 0.058 |
-| Acute (cue reference) | left-hand imagery | 0.651 [0.616, 0.684] | 0.624 [0.591, 0.656] | +0.039 [+0.009, +0.073] | 26/24 | 0.148 |
-| Acute (cue reference) | right-hand imagery | 0.646 [0.612, 0.680] | 0.620 [0.582, 0.658] | +0.032 [-0.004, +0.071] | 24/26 | 0.654 |
+| Acute (cue reference) | all MI trials | 0.649 [0.618, 0.679] | 0.627 [0.593, 0.659] | +0.043 [+0.016, +0.072] | 26/24 | 0.057 |
+| Acute (cue reference) | left-hand imagery | 0.651 [0.616, 0.684] | 0.624 [0.591, 0.656] | +0.039 [+0.009, +0.073] | 25/23 | 0.125 |
+| Acute (cue reference) | right-hand imagery | 0.646 [0.612, 0.680] | 0.620 [0.582, 0.658] | +0.032 [-0.004, +0.071] | 24/26 | 0.650 |
 | Chronic (per-patient mean over sessions) | all MI trials | 0.607 [0.562, 0.663] | — | — | — | — |
 | Chronic (per-patient mean over sessions) | left-hand imagery | 0.600 [0.538, 0.662] | — | — | — | — |
 | Chronic (per-patient mean over sessions) | right-hand imagery | 0.611 [0.569, 0.665] | — | — | — | — |
@@ -2080,31 +2124,31 @@ Paretic-hand (MI vs late rest, first assessment): C2 0.780, FC2 0.780, FCz 0.776
 
 ## S10.10 Sensitivity of the lateralisation test
 
-Analytical: with the observed between-patient SD of the contralateral − ipsilateral AUC difference, the mean difference for which a paired t-test has 80% power at two-sided α = 0.05 is given as a t-based approximate minimal detectable effect (MDE) at nominal 80% power; the tests reported in the paper are signed-rank tests with Holm correction. Injection: in every MI window the log-power of the channel contralateral to the imagined hand was lowered by log(1 − δ), i.e. an additional contralateral power decrease of δ relative to the recorded data; the complete lateralisation analysis was repeated and the proportion of 1,000 patient-bootstrap samples with uncorrected Wilcoxon p < 0.05 is reported ("rejection proportion"; bootstrap samples contain ties, for which the exact signed-rank p-value is approximate). The injected decrease is identical in every MI window; sensitivity to heterogeneous injected effects was not evaluated. δ = 0 is the recorded data. These figures describe the sensitivity of the test; they are not confidence bounds on the effect, for which the observed intervals in the first table apply.
+Analytical: with the observed between-patient SD of the contralateral − ipsilateral AUC difference, the mean difference for which a paired t-test has 80% power at two-sided α = 0.05 is given as a t-based approximate minimal detectable effect (MDE) at nominal 80% power; the tests reported in the paper are signed-rank tests with Holm correction. Injection: in every MI window the log-power of the channel contralateral to the imagined hand was changed to log P′ = log P + log(1 − δ), i.e. P′ = (1 − δ)P, an additional contralateral power decrease of δ relative to the recorded data; the complete lateralisation analysis was repeated and the proportion of 1,000 patient-bootstrap samples with uncorrected Wilcoxon p < 0.05 is reported ("rejection proportion"). The column "at 0.05/m" uses the Bonferroni threshold of the family in which the test is reported (m = 14 comparisons in G1 for the acute and 8 in G3 for the chronic data, S8); passing it is sufficient for rejection under Holm correction, so it is a conservative figure for the corrected analysis. The injected decrease is identical in every MI window; sensitivity to heterogeneous injected effects was not evaluated. δ = 0 is the recorded data: the bootstrap samples keep the observed differences, including the positive chronic point estimate, so the rejection proportion at δ = 0 is not a type-I error rate and the proportions at δ > 0 are conditional on the observed data. With 20 trials per imagined hand in the acute data the analysis is a group-level one and says nothing about lateralisation in individual patients. These figures describe the sensitivity of the test; they are not confidence bounds on the effect, for which the observed intervals in the first table apply.
 
 | Dataset | n | Observed contra − ipsi AUC [95% CI] | SD | MDE (80% power) | Observed left-vs-right AUC | SD | MDE above 0.5 |
 |---|---|---|---|---|---|---|---|
 | Acute (cue reference) | 50 | -0.004 [-0.018, +0.011] | 0.053 | 0.021 | 0.513 | 0.080 | 0.032 |
 | Chronic (per-patient mean over sessions) | 14 | +0.008 [+0.002, +0.016] | 0.014 | 0.011 | 0.527 | 0.040 | 0.032 |
 
-| Dataset | Injected extra contralateral decrease δ | Contra − ipsi AUC | Rejection proportion | Left-vs-right AUC | Rejection proportion |
-|---|---|---|---|---|---|
-| Acute (cue reference) | 0% | -0.004 | 0.12 | 0.513 | 0.12 |
-| Acute (cue reference) | 2% | +0.011 | 0.15 | 0.546 | 0.99 |
-| Acute (cue reference) | 5% | +0.033 | 0.95 | 0.598 | 1.00 |
-| Acute (cue reference) | 8% | +0.054 | 1.00 | 0.650 | 1.00 |
-| Acute (cue reference) | 10% | +0.069 | 1.00 | 0.684 | 1.00 |
-| Acute (cue reference) | 15% | +0.103 | 1.00 | 0.764 | 1.00 |
-| Acute (cue reference) | 20% | +0.137 | 1.00 | 0.832 | 1.00 |
-| Acute (cue reference) | 30% | +0.197 | 1.00 | 0.926 | 1.00 |
-| Chronic (per-patient mean over sessions) | 0% | +0.008 | 0.64 | 0.527 | 0.80 |
-| Chronic (per-patient mean over sessions) | 2% | +0.014 | 1.00 | 0.645 | 1.00 |
-| Chronic (per-patient mean over sessions) | 5% | +0.024 | 1.00 | 0.733 | 1.00 |
-| Chronic (per-patient mean over sessions) | 8% | +0.034 | 1.00 | 0.787 | 1.00 |
-| Chronic (per-patient mean over sessions) | 10% | +0.040 | 1.00 | 0.814 | 1.00 |
-| Chronic (per-patient mean over sessions) | 15% | +0.057 | 1.00 | 0.864 | 1.00 |
-| Chronic (per-patient mean over sessions) | 20% | +0.074 | 1.00 | 0.897 | 1.00 |
-| Chronic (per-patient mean over sessions) | 30% | +0.108 | 1.00 | 0.939 | 1.00 |
+| Dataset | Injected extra contralateral decrease δ | Contra − ipsi AUC | Rejection proportion (p < 0.05) | at 0.05/m | Left-vs-right AUC | Rejection proportion (p < 0.05) | at 0.05/m |
+|---|---|---|---|---|---|---|---|
+| Acute (cue reference) | 0% | -0.004 | 0.12 | 0.02 | 0.513 | 0.12 | 0.01 |
+| Acute (cue reference) | 2% | +0.011 | 0.15 | 0.01 | 0.546 | 0.99 | 0.89 |
+| Acute (cue reference) | 5% | +0.033 | 0.95 | 0.72 | 0.598 | 1.00 | 1.00 |
+| Acute (cue reference) | 8% | +0.054 | 1.00 | 1.00 | 0.650 | 1.00 | 1.00 |
+| Acute (cue reference) | 10% | +0.069 | 1.00 | 1.00 | 0.684 | 1.00 | 1.00 |
+| Acute (cue reference) | 15% | +0.103 | 1.00 | 1.00 | 0.764 | 1.00 | 1.00 |
+| Acute (cue reference) | 20% | +0.137 | 1.00 | 1.00 | 0.832 | 1.00 | 1.00 |
+| Acute (cue reference) | 30% | +0.197 | 1.00 | 1.00 | 0.926 | 1.00 | 1.00 |
+| Chronic (per-patient mean over sessions) | 0% | +0.008 | 0.64 | 0.26 | 0.527 | 0.80 | 0.40 |
+| Chronic (per-patient mean over sessions) | 2% | +0.014 | 1.00 | 1.00 | 0.645 | 1.00 | 1.00 |
+| Chronic (per-patient mean over sessions) | 5% | +0.024 | 1.00 | 1.00 | 0.733 | 1.00 | 1.00 |
+| Chronic (per-patient mean over sessions) | 8% | +0.034 | 1.00 | 1.00 | 0.787 | 1.00 | 1.00 |
+| Chronic (per-patient mean over sessions) | 10% | +0.040 | 1.00 | 1.00 | 0.814 | 1.00 | 1.00 |
+| Chronic (per-patient mean over sessions) | 15% | +0.057 | 1.00 | 1.00 | 0.864 | 1.00 | 1.00 |
+| Chronic (per-patient mean over sessions) | 20% | +0.074 | 1.00 | 1.00 | 0.897 | 1.00 | 1.00 |
+| Chronic (per-patient mean over sessions) | 30% | +0.108 | 1.00 | 1.00 | 0.939 | 1.00 | 1.00 |
 
 
 ## S10.11 Weighting of repeated sessions (chronic)
@@ -2117,4 +2161,15 @@ The chronic dataset contributes 278 sessions from 14 patients (17–26 per patie
 | Two-feature LDA | 0.629 [0.593, 0.677] | 0.630 [0.595, 0.676] | +0.0008 |
 | CSP+LDA | 0.695 [0.658, 0.736] | 0.695 [0.658, 0.736] | +0.0003 |
 | Riemannian TS+LR | 0.738 [0.700, 0.779] | 0.740 [0.701, 0.779] | +0.0012 |
+
+
+## S10.12 Cohort notes
+
+Held-out sensitivity of the reference-window candidates (S9.5, Table S9.1). The paretic-hand rows of Table S9.1 and of the corresponding table at the end of S8 were computed on all 24 released first-assessment records, which include one duplicated pair (sub-21 and sub-22) whose two copies could fall in different halves. The rows are retained; the analysis repeated on the 22 patients of the main analysis (200 halvings, seed 0) gives:
+
+| Dataset | Candidates (mean AUC, all patients) | Main setting | Half-sample data-driven selection rate | Selected on A, evaluated on B | Main on B | Held-out difference (selected − main) |
+|---|---|---|---|---|---|---|
+| Paretic-hand (n = 22, duplicated recordings excluded) | **early+late 0.798** / late 0.773 | late | early+late 100% | 0.799 | 0.774 | +0.025 |
+
+Channel sets of the equal-channel-number Riemannian comparison (main text Table 4; S9.9). Acute data: central FCz, FC3, FC4, Cz, C3, C4, CP3, CP4 versus distal Fp1, Fp2, F7, F8, T5, T6, O1, O2 (Oz of the distal nine-channel set omitted to equalise the number). Tianjin datasets: central FC3, FCz, FC4, C3, Cz, C4, CP3, CP4 (CPz, the recording reference, is not among the 59 channels) versus distal Fp1, Fp2, F7, F8, P7, P8, Oz, O1 (O2 of the distal nine-channel set omitted to equalise the number). Eight channels per subset in all three datasets.
 

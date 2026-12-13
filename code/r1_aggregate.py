@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analyses added in revision (v1.1.0): aggregate results/paper2_r1/<dataset>/*.json → summary.json + docs/r1_stats.md.
+"""Analyses added in revision (v1.1.0, extended in v1.1.1): aggregate results/paper2_r1/<dataset>/*.json → summary.json + docs/r1_stats.md.
 子命令:
   regress   A0 载入回归(新结果 vs 原稿结果文件,逐患者)
   summary   逐数据集患者级均值、自助法 95% 区间、配对差、Wilcoxon(患者为单位)
@@ -46,10 +46,20 @@ def boot(x, B=10000, seed=0):
     x = np.asarray(x, float); rng = np.random.default_rng(seed); m = x[rng.integers(0, len(x), (B, len(x)))].mean(1); return [float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))]
 
 
+def signed_rank_exact(d):
+    """符号秩检验的精确双侧 p(零差已剔除):绝对差取平均秩,对全部符号翻转的分布做动态规划(秩×2 取整),有并列时也精确。
+    p = min(1, 2·min(P(W+ ≤ w), P(W+ ≥ w)));无并列时与 SciPy 的 exact 相同。"""
+    d = np.asarray(d, float); r2 = np.rint(2 * stats.rankdata(np.abs(d))).astype(int); w = int(r2[d > 0].sum()); cnt = np.zeros(int(r2.sum()) + 1); cnt[0] = 1.0
+    for k in r2:
+        new = cnt.copy(); new[k:] += cnt[:len(cnt) - k]; cnt = new
+    cnt /= cnt.sum(); return float(min(1.0, 2 * min(cnt[:w + 1].sum(), cnt[w:].sum())))
+
+
 def wil(d):
-    d = np.asarray(d, float); d = d[d != 0]
+    """Wilcoxon 符号秩:差值先舍入到 12 位小数再判零(浮点 ±1e-16 不算涨跌);非零差 ≤25 用并列秩下也精确的分布,更多用正态近似。"""
+    d = np.round(np.asarray(d, float), 12); d = d[d != 0]
     if len(d) < 6: return None
-    return float(stats.wilcoxon(d, method='exact' if len(d) <= 25 else 'approx').pvalue)
+    return signed_rank_exact(d) if len(d) <= 25 else float(stats.wilcoxon(d, method='approx').pvalue)
 
 
 def desc(v):
@@ -58,7 +68,7 @@ def desc(v):
 
 
 def paired(a, b):
-    k = sorted(set(a) & set(b)); d = np.array([a[s] - b[s] for s in k])
+    k = sorted(set(a) & set(b)); d = np.round(np.array([a[s] - b[s] for s in k]), 12)
     return dict(n=int(len(k)), mean=float(d.mean()), ci=boot(d), up=int((d > 0).sum()), down=int((d < 0).sum()), p=wil(d), sd=float(d.std(ddof=1)))
 
 
@@ -84,8 +94,8 @@ def regress():
         EX = EXCL[ds]; EXCL[ds] = set(); P = load(ds); EXCL[ds] = EX
         a, b = pv(P, 'main.rule'), pv(P, 'main.riem'); miss = sorted(set(old[ds]) - set(a)); extra = sorted(set(a) - set(old[ds]))
         dmax = max(max(abs(a[s] - old[ds][s][0]), abs(b[s] - old[ds][s][1])) for s in a if s in old[ds])
-        print(f'{ds}: n_new={len(a)} n_old={len(old[ds])} missing={miss} extra={extra} max|diff|={dmax:.2e}'); ok &= (dmax < 1e-6 and not miss)
-    print('A0 REGRESSION', 'PASS' if ok else 'FAIL'); return ok
+        print(f'{ds}: n_new={len(a)} n_old={len(old[ds])} missing={miss} extra={extra} max|diff|={dmax:.2e}'); ok &= (dmax < 1e-9 and not miss and not extra)
+    print('A0 REGRESSION', 'PASS' if ok else 'FAIL'); return bool(ok)
 
 
 # ---------------------------------------------------------------------- summary
@@ -234,16 +244,65 @@ def power():
                     if len(set(hand[mi])) == 2: lv.append(roc_auc_score((hand[mi] == 2).astype(int), -(c3[mi] - c4[mi])))
                 D[d][s] = float(np.mean(dv)); LR[d][s] = float(np.mean(lv)) if lv else np.nan
         subs = sorted(P); n = len(subs); rng = np.random.default_rng(0); o = dict(n=n, by_delta={})
+        # 该检验所在的检验族大小(S8:急性 G1 = 14 项,慢性 G3 = 8 项);p < 0.05/族大小 是 Holm 校正下拒绝的充分条件(保守)
+        ST = json.load(open(os.path.join(ROOT, 'results', 'paper2_strengthen', 'stats.json'))); m_fam = len(next(v for k, v in ST.items() if k.startswith('G1 ' if ds == 'acute' else 'G3 '))); o['family_size'] = m_fam
         d0 = np.array([D[0.0][s] for s in subs]); sd = d0.std(ddof=1); tcrit = stats.t.ppf(0.975, n - 1) + stats.t.ppf(0.80, n - 1)
         l0 = np.array([LR[0.0][s] for s in subs]); o['observed'] = dict(contra_minus_ipsi_mean=float(d0.mean()), sd=float(sd), ci=boot(d0), mde80_auc=float(tcrit * sd / np.sqrt(n)), lr_auc_mean=float(np.nanmean(l0)), lr_auc_sd=float(np.nanstd(l0, ddof=1)), lr_mde80=float(tcrit * np.nanstd(l0, ddof=1) / np.sqrt(n)))
         for d in deltas:
             x = np.array([D[d][s] for s in subs]); l = np.array([LR[d][s] for s in subs]) - 0.5; idx = rng.integers(0, n, (1000, n))
-            pw = float(np.mean([(lambda p: p is not None and p < 0.05)(wil(x[i])) for i in idx])); pl = float(np.mean([(lambda p: p is not None and p < 0.05)(wil(l[i])) for i in idx]))
-            o['by_delta'][f'{d:.2f}'] = dict(contra_minus_ipsi=float(x.mean()), p=wil(x), power_boot=pw, lr_auc=float(l.mean() + 0.5), lr_p=wil(l), lr_power_boot=pl)
+            px = [wil(x[i]) for i in idx]; plr = [wil(l[i]) for i in idx]; rej = lambda ps, a: float(np.mean([p is not None and p < a for p in ps]))
+            pw, pl = rej(px, 0.05), rej(plr, 0.05)
+            o['by_delta'][f'{d:.2f}'] = dict(contra_minus_ipsi=float(x.mean()), p=wil(x), power_boot=pw, power_boot_bonf=rej(px, 0.05 / m_fam), lr_auc=float(l.mean() + 0.5), lr_p=wil(l), lr_power_boot=pl, lr_power_boot_bonf=rej(plr, 0.05 / m_fam))
             print(ds, f'delta={d:.2f} contra−ipsi {x.mean():+.4f} p={wil(x):.3g} power={pw:.2f} | LR AUC {l.mean() + 0.5:.3f} power={pl:.2f}', flush=True)
         print(ds, json.dumps(o['observed'])); out[ds] = o
     json.dump(out, open(os.path.join(R1, 'power.json'), 'w'), indent=1, ensure_ascii=False)
 
 
+# ---------------------------------------------------------------------- 患手替代参考窗的实测时序
+def timing():
+    """患手数据:替代参考窗终点(静息标记后 7.0 s)到随后想象标记的实测间隔(主口径 22 人、首次评估全部 run 的原始事件)。"""
+    sys.path.insert(0, os.path.join(ROOT, 'code')); os.environ.setdefault('LL_SRC', 'raw'); import mne, tianjin_analysis as T
+    mne.set_log_level('ERROR'); base = os.path.join(ROOT, 'data', 'stroke_tj_sixthfinger', 'sourcedata'); d = []; nrun = 0
+    for sub in sorted(x for x in os.listdir(base) if x.startswith('sub-') and x not in EXCL['sf']):
+        for f in sorted(glob.glob(os.path.join(base, sub, 'pre', '*_original.set'))):
+            raw = mne.io.read_raw_eeglab(f, preload=False, uint16_codec='latin1'); nrun += 1; d += [t[1] - t[0] for t in T.sf_trials(raw.annotations.onset, raw.annotations.description)]
+    d = np.array(d); o = dict(n_runs=nrun, n_trials=int(len(d)), rest_to_mi_median=float(np.median(d)), rest_to_mi_min=float(d.min()), rest_to_mi_max=float(d.max()), altref_end_to_mi_median=float(np.median(d - 7.0)), altref_end_to_mi_min=float((d - 7.0).min()), altref_end_to_mi_max=float((d - 7.0).max()))
+    json.dump(o, open(os.path.join(R1, 'sf_event_timing.json'), 'w'), indent=1); print(o)
+
+
+# ---------------------------------------------------------------------- A6a 补充:置换下拼接 AUC 与逐折 AUC
+def permfold():
+    """同一批标签置换(种子与 r1_analyses.permutation 相同)下,拼接(pooled)AUC 与五折各自 AUC 的均值;读 .npz。
+    用来回答"置换后的黎曼 AUC 为什么略低于 0.5":拼接 AUC 应重现 summary.json 里的置换均值,逐折均值应在 0.5 附近。"""
+    sys.path.insert(0, os.path.join(ROOT, 'code')); import stroke_mi_vs_rest as A
+    from pyriemann.tangentspace import TangentSpace
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.metrics import roc_auc_score
+    KEYS = ('rule_pooled', 'rule_fold', 'riem_pooled', 'riem_fold')
+    for ds in sys.argv[2:] or DS:
+        P = _load_npz(ds); rows = {}
+        for s, U in P.items():
+            acc = {k: [] for k in KEYS}
+            for ui, u in enumerate(U):
+                y, grp, f, cov = u['y'], u['grp'], u['f'], u['cov']; fl = list(A.trial_folds(grp)); rng = np.random.default_rng(ui + 1000 * int(s.split('-')[1])); Z = []
+                for tr, te in fl:
+                    ts = TangentSpace(metric='riemann').fit(cov[tr]); sc = StandardScaler().fit(ts.transform(cov[tr])); Z.append((sc.transform(ts.transform(cov[tr])), sc.transform(ts.transform(cov[te]))))
+                a = {k: [] for k in KEYS}
+                for _ in range(20):
+                    yp = rng.permutation(y); s1, s2 = np.zeros(len(y)), np.zeros(len(y)); f1, f2 = [], []; ok = True
+                    for (tr, te), (Ztr, Zte) in zip(fl, Z):
+                        if len(set(yp[tr])) < 2: ok = False; break
+                        s1[te] = -(f[te] - np.median(f[tr][yp[tr] == 0], 0)).min(1); s2[te] = LogisticRegression(max_iter=1000).fit(Ztr, yp[tr]).decision_function(Zte)
+                        if len(set(yp[te])) == 2: f1.append(roc_auc_score(yp[te], s1[te])); f2.append(roc_auc_score(yp[te], s2[te]))
+                    if ok and f1:
+                        a['rule_pooled'].append(roc_auc_score(yp, s1)); a['riem_pooled'].append(roc_auc_score(yp, s2)); a['rule_fold'].append(np.mean(f1)); a['riem_fold'].append(np.mean(f2))
+                for k in KEYS: acc[k].append(float(np.mean(a[k])))
+            rows[s] = {k: float(np.mean(v)) for k, v in acc.items()}; print(ds, s, {k: round(v, 3) for k, v in rows[s].items()}, flush=True)
+        res = dict(rows=rows, summary={k: desc({s: rows[s][k] for s in rows}) for k in KEYS})
+        json.dump(res, open(os.path.join(R1, f'permfold_{ds}.json'), 'w'), indent=1, ensure_ascii=False)
+        print(ds, {k: round(v['mean'], 4) for k, v in res['summary'].items()}, flush=True)
+
+
 if __name__ == '__main__':
-    globals()[sys.argv[1]]()
+    sys.exit(1 if globals()[sys.argv[1]]() is False else 0)             # regress 未通过时返回非零

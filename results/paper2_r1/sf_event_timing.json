@@ -1,0 +1,10 @@
+{
+ "n_runs": 88,
+ "n_trials": 1761,
+ "rest_to_mi_median": 8.564000000000021,
+ "rest_to_mi_min": 8.547999999999995,
+ "rest_to_mi_max": 8.715999999999994,
+ "altref_end_to_mi_median": 1.5640000000000214,
+ "altref_end_to_mi_min": 1.5479999999999947,
+ "altref_end_to_mi_max": 1.715999999999994
+}
